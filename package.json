@@ -1,0 +1,45 @@
+{
+  "name": "slipstream-night-shift",
+  "version": "1.0.0",
+  "description": "Autonomous overnight Big-O Wind Tunnel & Differential Shadow-Traffic Crew built with Tirion, run on Omega, and certified by SonarQube Cloud.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "bin": {
+    "slipstream": "./dist/src/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test 'tests/**/*.test.ts' 'targets/fintech-order-engine/tests/**/*.test.ts'",
+    "test:coverage": "mkdir -p coverage && node --experimental-strip-types --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --test-reporter=spec --test-reporter-destination=stdout --test 'tests/**/*.test.ts'",
+    "shift:start": "node --experimental-strip-types src/cli/index.ts start",
+    "shift:status": "node --experimental-strip-types src/cli/index.ts status",
+    "shift:report": "node --experimental-strip-types src/cli/index.ts report",
+    "shift:demo": "node --experimental-strip-types src/cli/index.ts start --demo-pace",
+    "shift:pull-plug": "node --experimental-strip-types src/cli/index.ts pull-plug-test"
+  },
+  "keywords": [
+    "omega",
+    "tirion",
+    "sonarqube",
+    "night-shift",
+    "performance",
+    "differential-testing",
+    "big-o"
+  ],
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@future-agi/omega-core": "^1.17.0",
+    "@future-agi/omega-memory": "^1.17.0",
+    "@future-agi/omega-sdk": "^1.17.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/qrcode": "^1.5.5",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "serviceName": "fintech-order-engine",
+  "targets": [
+    {
+      "id": "order-reconciler",
+      "name": "Order & Settlement Reconciler",
+      "relativeFilePath": "src/order-reconciler.ts",
+      "exportName": "reconcileOrders",
+      "routePath": "POST /v1/orders/reconcile",
+      "dailyRequestsEstimate": 85000,
+      "description": "Matches order invoices against payment settlements and promo discount rules."
+    },
+    {
+      "id": "cohort-retention",
+      "name": "Cohort Retention Analytics",
+      "relativeFilePath": "src/cohort-retention.ts",
+      "exportName": "computeCohortRetention",
+      "routePath": "POST /v1/analytics/cohorts",
+      "dailyRequestsEstimate": 42000,
+      "description": "Aggregates D7/D30 user retention and cohort revenue across activity logs."
+    },
+    {
+      "id": "fx-ledger-rollup",
+      "name": "Multi-Currency FX Ledger Rollup",
+      "relativeFilePath": "src/fx-ledger-rollup.ts",
+      "exportName": "rollupMultiCurrencyLedger",
+      "routePath": "POST /v1/ledger/fx-rollup",
+      "dailyRequestsEstimate": 64000,
+      "description": "Converts multi-currency ledger legs into settlement minor units with exact precision."
+    },
+    {
+      "id": "catalog-facets",
+      "name": "Catalog Search & Facet Aggregator",
+      "relativeFilePath": "src/catalog-facets.ts",
+      "exportName": "computeCatalogFacets",
+      "routePath": "GET /v1/catalog/facets",
+      "dailyRequestsEstimate": 190000,
+      "description": "Filters product titles by multi-token search and aggregates sorted facet counts."
+    },
+    {
+      "id": "audit-export",
+      "name": "Compliance Audit CSV Streamer",
+      "relativeFilePath": "src/audit-export.ts",
+      "exportName": "buildAuditTrailCsv",
+      "routePath": "POST /v1/audit/export",
+      "dailyRequestsEstimate": 28000,
+      "description": "Serializes compliance audit logs into RFC-4180 CSV digests with rolling checksums."
+    },
+    {
+      "id": "acl-permissions",
+      "name": "Hierarchical RBAC Permission Resolver",
+      "relativeFilePath": "src/acl-permissions.ts",
+      "exportName": "resolveRolePermissions",
+      "routePath": "POST /v1/iam/permissions/resolve",
+      "dailyRequestsEstimate": 310000,
+      "description": "Expands inherited RBAC permissions across nested organizational role graphs."
+    }
+  ]
+}
