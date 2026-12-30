@@ -18,56 +18,68 @@ export interface CohortBucketSummary {
   readonly cohortRevenueCents: number;
 }
 
-/**
- * Computes D7/D30 cohort retention and revenue rollups from user activity logs.
- * Baseline bottleneck: O(n^2) repeated full-array scans per event to deduplicate users and cohorts.
- */
+interface MutableCohortAccumulator {
+  readonly active: Set<string>;
+  readonly retained: Set<string>;
+  revenueCents: number;
+}
+
+function getOrCreateBucket(
+  buckets: Map<string, MutableCohortAccumulator>,
+  month: string
+): MutableCohortAccumulator {
+  const existing = buckets.get(month);
+  if (existing) {
+    return existing;
+  }
+  const created: MutableCohortAccumulator = {
+    active: new Set<string>(),
+    retained: new Set<string>(),
+    revenueCents: 0
+  };
+  buckets.set(month, created);
+  return created;
+}
+
+function recordCohortEvent(
+  buckets: Map<string, MutableCohortAccumulator>,
+  ev: UserActivityEvent,
+  windowDays: number
+): void {
+  const bucket = getOrCreateBucket(buckets, ev.cohortMonth);
+  bucket.revenueCents += ev.revenueCents;
+  bucket.active.add(ev.userId);
+  if (ev.dayOffset >= windowDays) {
+    bucket.retained.add(ev.userId);
+  }
+}
+
+function toCohortSummary(month: string, acc: MutableCohortAccumulator): CohortBucketSummary {
+  const activeUsers = acc.active.size;
+  const retainedUsers = acc.retained.size;
+  const retentionPct =
+    activeUsers === 0 ? 0 : Number(((retainedUsers / activeUsers) * 100).toFixed(2));
+  return {
+    cohortMonth: month,
+    activeUsers,
+    retainedUsers,
+    retentionPct,
+    cohortRevenueCents: acc.revenueCents
+  };
+}
+
 export function computeCohortRetention(input: CohortInput): CohortBucketSummary[] {
   const events = Array.isArray(input.events) ? input.events : [];
   const windowDays = input.targetDayWindow ?? 7;
+  const buckets = new Map<string, MutableCohortAccumulator>();
 
-  const cohortMonths: string[] = [];
   for (const ev of events) {
-    if (!cohortMonths.includes(ev.cohortMonth)) {
-      cohortMonths.push(ev.cohortMonth);
-    }
-  }
-  cohortMonths.sort((a, b) => a.localeCompare(b));
-
-  const summaries: CohortBucketSummary[] = [];
-  for (const month of cohortMonths) {
-    const activeUserIds: string[] = [];
-    const retainedUserIds: string[] = [];
-    let cohortRevenueCents = 0;
-
-    for (const ev of events) {
-      if (ev.cohortMonth !== month) {
-        continue;
-      }
-      cohortRevenueCents += ev.revenueCents;
-      if (!activeUserIds.includes(ev.userId)) {
-        activeUserIds.push(ev.userId);
-      }
-      if (ev.dayOffset >= windowDays && !retainedUserIds.includes(ev.userId)) {
-        retainedUserIds.push(ev.userId);
-      }
-    }
-
-    const retentionPct =
-      activeUserIds.length === 0
-        ? 0
-        : Number(((retainedUserIds.length / activeUserIds.length) * 100).toFixed(2));
-
-    summaries.push({
-      cohortMonth: month,
-      activeUsers: activeUserIds.length,
-      retainedUsers: retainedUserIds.length,
-      retentionPct,
-      cohortRevenueCents
-    });
+    recordCohortEvent(buckets, ev, windowDays);
   }
 
-  return summaries;
+  return [...buckets.keys()]
+    .sort((a, b) => a.localeCompare(b))
+    .map((month) => toCohortSummary(month, getOrCreateBucket(buckets, month)));
 }
 
 export function buildScaleWorkload(size: number): CohortInput {
