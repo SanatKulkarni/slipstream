@@ -24,19 +24,13 @@ function escapeCsvCell(raw: string): string {
   return raw;
 }
 
-/**
- * Serializes audit records into a compliant CSV digest and rolling checksum.
- * Baseline bottleneck: O(n^2) array spread cloning (`lines = [...lines, row]`) causing massive V8 heap churn.
- */
 export function buildAuditTrailCsv(input: AuditExportInput): AuditExportResult {
-  const rows = input.rows ?? [];
-  let lines: string[] = ["event_id,actor_id,action,amount_cents,note"];
+  const rows = Array.isArray(input.rows) ? input.rows : [];
+  const lines: string[] = ["event_id,actor_id,action,amount_cents,note"];
 
   for (const row of rows) {
     const cleanNote = escapeCsvCell(String(row.note ?? input.note ?? ""));
-    const line = `${row.eventId},${row.actorId},${row.action},${row.amountCents},${cleanNote}`;
-    // O(n^2) array copy on every row
-    lines = [...lines, line];
+    lines.push(`${row.eventId},${row.actorId},${row.action},${row.amountCents},${cleanNote}`);
   }
 
   const csv = lines.join("\n");
