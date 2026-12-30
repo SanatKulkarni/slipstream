@@ -20,45 +20,39 @@ export interface FacetSearchOutput {
   readonly facets: readonly FacetCount[];
 }
 
-/**
- * Computes search matches and tag facet counts across a product catalog.
- * Baseline bottleneck: recompiles dynamic RegExp objects on every item x token and scans facet list linearly.
- */
+function matchesTokens(lowerTitle: string, lowerTokens: readonly string[]): boolean {
+  for (const token of lowerTokens) {
+    if (!lowerTitle.includes(token)) {
+      return false;
+    }
+  }
+  return true;
+}
+
 export function computeCatalogFacets(input: FacetSearchInput): FacetSearchOutput {
-  const rawQuery = (input.query ?? "").trim();
-  const tokens = rawQuery.length === 0 ? [] : rawQuery.split(/\s+/);
+  const rawQuery = (input.query ?? "").trim().toLowerCase();
+  const lowerTokens = rawQuery.length === 0 ? [] : rawQuery.split(/\s+/);
   const items = Array.isArray(input.items) ? input.items : [];
 
   let matchedSkus = 0;
-  const facetList: Array<{ tag: string; count: number }> = [];
+  const facetCounts = new Map<string, number>();
 
   for (const item of items) {
-    let matchesAll = true;
-    for (const token of tokens) {
-      const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const matcher = new RegExp(escaped, "i");
-      if (!matcher.test(item.title)) {
-        matchesAll = false;
-      }
-    }
-    if (!matchesAll) {
+    if (!matchesTokens(item.title.toLowerCase(), lowerTokens)) {
       continue;
     }
-
     matchedSkus += 1;
     for (const rawTag of item.tags ?? []) {
       const normalizedTag = rawTag.trim().toLowerCase();
-      const existing = facetList.find((f) => f.tag === normalizedTag);
-      if (existing) {
-        existing.count += 1;
-      } else {
-        facetList.push({ tag: normalizedTag, count: 1 });
-      }
+      facetCounts.set(normalizedTag, (facetCounts.get(normalizedTag) ?? 0) + 1);
     }
   }
 
-  facetList.sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
-  return { matchedSkus, facets: facetList };
+  const facets: FacetCount[] = [...facetCounts.entries()]
+    .map(([tag, count]) => ({ tag, count }))
+    .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
+
+  return { matchedSkus, facets };
 }
 
 export function buildScaleWorkload(size: number): FacetSearchInput {
