@@ -1,0 +1,331 @@
+{
+  "workflowRunId": "workflow_run_a2e909e8-af3e-4bc6-b71b-117a4445a64f",
+  "targetId": "fx-ledger-rollup",
+  "epoch": 1,
+  "savedAt": "2026-12-30T03:43:12.818Z",
+  "checkpoint": {
+    "id": "workflow_checkpoint_653027cb-d8dd-46ef-baa9-338f7c35307b",
+    "phase": "finished",
+    "superstep": 6,
+    "createdAt": "2026-12-30T03:43:12.818Z",
+    "completedNodeIds": [
+      "input",
+      "profile_baseline",
+      "tirion_refactor",
+      "shadow_verify",
+      "sonar_certify",
+      "handover_note",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "profile_baseline",
+      "tirion_refactor",
+      "shadow_verify",
+      "sonar_certify",
+      "handover_note",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-profile-baseline",
+      "profile-baseline-tirion-refactor",
+      "tirion-refactor-shadow-verify",
+      "shadow-verify-sonar-certify",
+      "sonar-certify-handover-note",
+      "handover-note-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "targetId": "fx-ledger-rollup",
+        "epoch": 1
+      },
+      "nodes": {
+        "input": {
+          "targetId": "fx-ledger-rollup",
+          "epoch": 1
+        },
+        "profile_baseline": {
+          "id": "tool_call_c61a515a-32a7-499c-a7fe-9d5ef6321991",
+          "name": "profile_baseline",
+          "ok": true,
+          "content": {
+            "detectedClass": "O(n^2)",
+            "isBottleneck": true
+          },
+          "metadata": {
+            "durationMs": 1817
+          }
+        },
+        "tirion_refactor": {
+          "id": "tool_call_07b83f3b-3c45-44e9-981e-d2d66f7c13ae",
+          "name": "tirion_refactor",
+          "ok": true,
+          "content": {
+            "sessionId": "tirion-sess-b655dc07-164",
+            "outcome": "succeeded"
+          },
+          "metadata": {
+            "durationMs": 258
+          }
+        },
+        "shadow_verify": {
+          "id": "tool_call_73e43536-4f62-4c25-a6d0-f4aa7bdf1a1a",
+          "name": "shadow_verify",
+          "ok": true,
+          "content": {
+            "passedParity": false,
+            "speedup": 151.11
+          },
+          "metadata": {
+            "durationMs": 126
+          }
+        },
+        "sonar_certify": {
+          "id": "tool_call_3b3baad5-e8a0-4378-ad4b-ac12b3b12da1",
+          "name": "sonar_certify",
+          "ok": true,
+          "content": {
+            "finalPhase": "S6_ROLLED_BACK"
+          },
+          "metadata": {
+            "durationMs": 64
+          }
+        },
+        "handover_note": {
+          "id": "run_b58d4622-cddf-4cc7-89ae-9062823465ed",
+          "agentId": "handover-writer",
+          "sessionId": "session_730c573f-1b61-4f43-bc2c-88fa2924de9a",
+          "traceId": "trace_186198f5-f14e-4cf3-adfd-ac60b74a6238",
+          "content": "Echo: Target fx-ledger-rollup epoch 1 completed with outcome S6_ROLLED_BACK.",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "final": {
+          "finalPhase": "S6_ROLLED_BACK"
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-30T03:43:10.529Z",
+          "endedAt": "2026-12-30T03:43:10.530Z",
+          "input": {
+            "targetId": "fx-ledger-rollup",
+            "epoch": 1
+          },
+          "output": {
+            "targetId": "fx-ledger-rollup",
+            "epoch": 1
+          }
+        },
+        {
+          "nodeId": "profile_baseline",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-30T03:43:10.531Z",
+          "endedAt": "2026-12-30T03:43:12.349Z",
+          "input": {
+            "targetId": "fx-ledger-rollup",
+            "epoch": 1
+          },
+          "output": {
+            "id": "tool_call_c61a515a-32a7-499c-a7fe-9d5ef6321991",
+            "name": "profile_baseline",
+            "ok": true,
+            "content": {
+              "detectedClass": "O(n^2)",
+              "isBottleneck": true
+            },
+            "metadata": {
+              "durationMs": 1817
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_c61a515a-32a7-499c-a7fe-9d5ef6321991",
+            "name": "profile_baseline",
+            "ok": true,
+            "content": {
+              "detectedClass": "O(n^2)",
+              "isBottleneck": true
+            },
+            "metadata": {
+              "durationMs": 1817
+            }
+          }
+        },
+        {
+          "nodeId": "tirion_refactor",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-30T03:43:12.350Z",
+          "endedAt": "2026-12-30T03:43:12.609Z",
+          "input": {
+            "id": "tool_call_c61a515a-32a7-499c-a7fe-9d5ef6321991",
+            "name": "profile_baseline",
+            "ok": true,
+            "content": {
+              "detectedClass": "O(n^2)",
+              "isBottleneck": true
+            },
+            "metadata": {
+              "durationMs": 1817
+            }
+          },
+          "output": {
+            "id": "tool_call_07b83f3b-3c45-44e9-981e-d2d66f7c13ae",
+            "name": "tirion_refactor",
+            "ok": true,
+            "content": {
+              "sessionId": "tirion-sess-b655dc07-164",
+              "outcome": "succeeded"
+            },
+            "metadata": {
+              "durationMs": 258
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_07b83f3b-3c45-44e9-981e-d2d66f7c13ae",
+            "name": "tirion_refactor",
+            "ok": true,
+            "content": {
+              "sessionId": "tirion-sess-b655dc07-164",
+              "outcome": "succeeded"
+            },
+            "metadata": {
+              "durationMs": 258
+            }
+          }
+        },
+        {
+          "nodeId": "shadow_verify",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-30T03:43:12.610Z",
+          "endedAt": "2026-12-30T03:43:12.738Z",
+          "input": {
+            "id": "tool_call_07b83f3b-3c45-44e9-981e-d2d66f7c13ae",
+            "name": "tirion_refactor",
+            "ok": true,
+            "content": {
+              "sessionId": "tirion-sess-b655dc07-164",
+              "outcome": "succeeded"
+            },
+            "metadata": {
+              "durationMs": 258
+            }
+          },
+          "output": {
+            "id": "tool_call_73e43536-4f62-4c25-a6d0-f4aa7bdf1a1a",
+            "name": "shadow_verify",
+            "ok": true,
+            "content": {
+              "passedParity": false,
+              "speedup": 151.11
+            },
+            "metadata": {
+              "durationMs": 126
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_73e43536-4f62-4c25-a6d0-f4aa7bdf1a1a",
+            "name": "shadow_verify",
+            "ok": true,
+            "content": {
+              "passedParity": false,
+              "speedup": 151.11
+            },
+            "metadata": {
+              "durationMs": 126
+            }
+          }
+        },
+        {
+          "nodeId": "sonar_certify",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-30T03:43:12.739Z",
+          "endedAt": "2026-12-30T03:43:12.805Z",
+          "input": {
+            "id": "tool_call_73e43536-4f62-4c25-a6d0-f4aa7bdf1a1a",
+            "name": "shadow_verify",
+            "ok": true,
+            "content": {
+              "passedParity": false,
+              "speedup": 151.11
+            },
+            "metadata": {
+              "durationMs": 126
+            }
+          },
+          "output": {
+            "id": "tool_call_3b3baad5-e8a0-4378-ad4b-ac12b3b12da1",
+            "name": "sonar_certify",
+            "ok": true,
+            "content": {
+              "finalPhase": "S6_ROLLED_BACK"
+            },
+            "metadata": {
+              "durationMs": 64
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_3b3baad5-e8a0-4378-ad4b-ac12b3b12da1",
+            "name": "sonar_certify",
+            "ok": true,
+            "content": {
+              "finalPhase": "S6_ROLLED_BACK"
+            },
+            "metadata": {
+              "durationMs": 64
+            }
+          }
+        },
+        {
+          "nodeId": "handover_note",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-30T03:43:12.807Z",
+          "endedAt": "2026-12-30T03:43:12.814Z",
+          "input": "Target fx-ledger-rollup epoch 1 completed with outcome S6_ROLLED_BACK.",
+          "output": {
+            "id": "run_b58d4622-cddf-4cc7-89ae-9062823465ed",
+            "agentId": "handover-writer",
+            "sessionId": "session_730c573f-1b61-4f43-bc2c-88fa2924de9a",
+            "traceId": "trace_186198f5-f14e-4cf3-adfd-ac60b74a6238",
+            "content": "Echo: Target fx-ledger-rollup epoch 1 completed with outcome S6_ROLLED_BACK.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_b58d4622-cddf-4cc7-89ae-9062823465ed",
+          "runtimeTraceId": "trace_186198f5-f14e-4cf3-adfd-ac60b74a6238"
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-30T03:43:12.816Z",
+          "endedAt": "2026-12-30T03:43:12.816Z",
+          "input": {
+            "finalPhase": "S6_ROLLED_BACK"
+          },
+          "output": {
+            "finalPhase": "S6_ROLLED_BACK"
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "dec368cee497105b6ecef589e582f7d26594a4d7fc4a8666e2d1a6b070696492"
+  }
+}

@@ -1,0 +1,31 @@
+03:43:04  cartographer  6 service modules mapped (0 prior procedural memories recalled)
+03:43:05  profiler      order-reconciler: fitted O(n) (peak P99=41.27ms, R²=0.9926)
+03:43:05  tirion        order-reconciler [tirion-sess-eb49f819-d55]: Indexed settlements and discount rules into O(1) Maps (O(n^2) -> O(n)) and hardened nullable discountCode inputs.
+03:43:05  shadow        order-reconciler: parity 100% (0 mismatches, 122 edge crashes hardened) · 34.45x speedup (41.27ms -> 1.2ms)
+03:43:05  sonarqube     order-reconciler: quality gate PASSED (0 issues, 0 hotspots)
+03:43:06  profiler      cohort-retention: fitted O(n) (peak P99=3.601ms, R²=0.9618)
+03:43:06  tirion        cohort-retention [tirion-sess-c41ddf12-4d9]: Collapsed nested O(n^2) user/cohort scans into a single-pass Map<string, Set> aggregator.
+03:43:09  system        process stopped unexpectedly (pid 25174)
+03:43:09  system        picked up again from cohort-retention · step 4 of 6 (previous pid 25174 stopped unexpectedly)
+03:43:09  cartographer  6 service modules mapped (1 prior procedural memories recalled)
+03:43:09  shadow        cohort-retention: parity 100% (0 mismatches, 0 edge crashes hardened) · 3.44x speedup (3.6ms -> 1.05ms)
+03:43:09  sonarqube     cohort-retention: quality gate FAILED (typescript:S3776: Refactor 'computeCohortRetention' to reduce its Cognitive Complexity from 36 to the 15 allowed.) — resuming Tirion session tirion-sess-c41ddf12-4d9 (attempt 1/2)
+03:43:10  tirion        cohort-retention [--resume tirion-sess-c41ddf12-4d9]: Decomposed single-pass cohort aggregator into pure helpers (recordCohortEvent, toCohortSummary) reducing SonarQube S3776 Cognitive Complexity from 19 to 5.
+03:43:10  sonarqube     cohort-retention: quality gate PASSED (0 issues, 0 hotspots)
+03:43:12  profiler      fx-ledger-rollup: fitted O(n^2) (peak P99=337.725ms, R²=0.9897)
+03:43:12  tirion        fx-ledger-rollup [tirion-sess-b655dc07-164]: Replaced O(n^2) account re-scanning and object spread cloning with single-pass Map accumulation and fast numeric conversion.
+03:43:12  shadow        fx-ledger-rollup: parity 99.9% (1 mismatches, 0 edge crashes hardened) · 151.11x speedup (337.73ms -> 2.23ms)
+03:43:12  rollback      fx-ledger-rollup: AUTO-REVERTED — Shadow Twin caught output mismatch on payload #714 (currency-split-rounding): baseline {"accountTotals":{"SPLIT_SETTLEMENT":11200},"totalConvertedMinor":11200} vs candidate {"accountTotals":{"SPLIT_SETTLEMENT":11199},"totalConvertedMinor":11199} (saved repro)
+03:43:12  profiler      catalog-facets: fitted O(n) (peak P99=10.009ms, R²=0.9141)
+03:43:13  tirion        catalog-facets [tirion-sess-087fdbe5-5b6]: Eliminated inner-loop RegExp compilation and O(n^2) facet array `.find()` in favor of normalized token matching and Map frequency counting.
+03:43:13  shadow        catalog-facets: parity 100% (0 mismatches, 0 edge crashes hardened) · 3.93x speedup (10.01ms -> 2.55ms)
+03:43:13  sonarqube     catalog-facets: quality gate PASSED (0 issues, 0 hotspots)
+03:43:13  profiler      audit-export: fitted O(n^2) (peak P99=21.323ms, R²=0.9887)
+03:43:13  tirion        audit-export [tirion-sess-0e8cc23e-0a6]: Replaced O(n^2) `[...lines, line]` spread reallocation inside CSV loop with pre-allocated array `.push()` builder.
+03:43:13  shadow        audit-export: parity 100% (0 mismatches, 0 edge crashes hardened) · 3.66x speedup (21.32ms -> 5.82ms)
+03:43:13  sonarqube     audit-export: quality gate PASSED (0 issues, 0 hotspots)
+03:43:17  profiler      acl-permissions: fitted O(n) (peak P99=368.248ms, R²=0.9976)
+03:43:18  tirion        acl-permissions [tirion-sess-e51ee40c-7cf]: Added cycle-safe Map memoization across diamond RBAC DAG traversal and replaced plain-object attribute lookup with prototype-safe Map.
+03:43:18  shadow        acl-permissions: parity 100% (0 mismatches, 49 edge crashes hardened) · 732.1x speedup (368.25ms -> 0.5ms)
+03:43:18  sonarqube     acl-permissions: quality gate PASSED (0 issues, 0 hotspots)
+03:43:18  report        morning report generated (5 Big-O refactors certified · 1 unsafe candidate auto-reverted · ~$48/mo compute saved)

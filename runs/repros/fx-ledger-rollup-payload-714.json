@@ -1,0 +1,12 @@
+{
+  "targetId": "fx-ledger-rollup",
+  "capturedAt": "2026-12-30T03:43:12.742Z",
+  "mismatch": {
+    "payloadIndex": 714,
+    "mutationKind": "currency-split-rounding",
+    "reason": "Output value diverged from baseline main branch",
+    "baselineSample": "{\"accountTotals\":{\"SPLIT_SETTLEMENT\":11200},\"totalConvertedMinor\":11200}",
+    "candidateSample": "{\"accountTotals\":{\"SPLIT_SETTLEMENT\":11199},\"totalConvertedMinor\":11199}",
+    "payloadPreview": "{\"currency\":\"JPY_USD_SPLIT\",\"entries\":[{\"accountCode\":\"ACCT_EU\",\"amountMinor\":1000,\"entryId\":\"L-1\",\"rateDenominator\":100,\"rateNumerator\":..."
+  }
+}

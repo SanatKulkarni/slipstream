@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.scannerwork/
+.env
+.slipstream-worktrees/
+runs/tmp/
+*.tmp
+
+*.key
+*.encrypted

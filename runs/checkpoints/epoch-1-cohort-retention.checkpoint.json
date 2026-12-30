@@ -1,0 +1,313 @@
+{
+  "workflowRunId": "workflow_run_d042f469-38da-4f93-a38f-c0dd3f213deb",
+  "targetId": "cohort-retention",
+  "epoch": 1,
+  "savedAt": "2026-12-30T03:43:10.521Z",
+  "checkpoint": {
+    "id": "workflow_checkpoint_d21eac6c-a3c3-445f-9533-65302fcd4e89",
+    "phase": "finished",
+    "superstep": 6,
+    "createdAt": "2026-12-30T03:43:10.521Z",
+    "completedNodeIds": [
+      "input",
+      "profile_baseline",
+      "tirion_refactor",
+      "shadow_verify",
+      "sonar_certify",
+      "handover_note",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "profile_baseline",
+      "tirion_refactor",
+      "shadow_verify",
+      "sonar_certify",
+      "handover_note",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-profile-baseline",
+      "profile-baseline-tirion-refactor",
+      "tirion-refactor-shadow-verify",
+      "shadow-verify-sonar-certify",
+      "sonar-certify-handover-note",
+      "handover-note-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "targetId": "cohort-retention",
+        "epoch": 1
+      },
+      "nodes": {
+        "input": {
+          "targetId": "cohort-retention",
+          "epoch": 1
+        },
+        "profile_baseline": {
+          "id": "tool_call_cb837987-90fe-4ab7-8d80-66ab5a6de996",
+          "name": "profile_baseline",
+          "ok": true,
+          "content": {
+            "detectedClass": "O(n)",
+            "isBottleneck": false
+          },
+          "metadata": {
+            "durationMs": 40
+          }
+        },
+        "tirion_refactor": {
+          "id": "tool_call_3748895a-ce96-46b8-a052-2c580f8aa826",
+          "name": "tirion_refactor",
+          "ok": true,
+          "content": {
+            "sessionId": "tirion-sess-c41ddf12-4d9",
+            "outcome": "succeeded"
+          },
+          "metadata": {
+            "durationMs": 210
+          }
+        },
+        "shadow_verify": {
+          "id": "tool_call_381fa4c4-f083-46da-a301-a4d597a16e93",
+          "name": "shadow_verify",
+          "ok": true,
+          "content": {
+            "passedParity": true,
+            "speedup": 3.44
+          },
+          "metadata": {
+            "durationMs": 114
+          }
+        },
+        "sonar_certify": {
+          "id": "tool_call_61978467-6277-47db-84d1-af70b7a7da60",
+          "name": "sonar_certify",
+          "ok": true,
+          "content": {
+            "finalPhase": "S6_CERTIFIED_PR",
+            "branchName": "nightshift/epoch-1/cohort-retention"
+          },
+          "metadata": {
+            "durationMs": 521
+          }
+        },
+        "handover_note": {
+          "id": "run_610b477d-2844-4a3e-8cfa-bba4113fdcd4",
+          "agentId": "handover-writer",
+          "sessionId": "session_d36cd135-b40b-40a3-b32a-7bc5e68d53ea",
+          "traceId": "trace_a0f375a7-1e88-4264-b357-fca6c7fb7986",
+          "content": "Echo: Target cohort-retention epoch 1 completed with outcome S6_CERTIFIED_PR.",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "final": {
+          "finalPhase": "S6_CERTIFIED_PR",
+          "branchName": "nightshift/epoch-1/cohort-retention"
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-30T03:43:06.175Z",
+          "endedAt": "2026-12-30T03:43:06.176Z",
+          "input": {
+            "targetId": "cohort-retention",
+            "epoch": 1
+          },
+          "output": {
+            "targetId": "cohort-retention",
+            "epoch": 1
+          }
+        },
+        {
+          "nodeId": "profile_baseline",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-30T03:43:06.178Z",
+          "endedAt": "2026-12-30T03:43:06.221Z",
+          "input": {
+            "targetId": "cohort-retention",
+            "epoch": 1
+          },
+          "output": {
+            "id": "tool_call_cb837987-90fe-4ab7-8d80-66ab5a6de996",
+            "name": "profile_baseline",
+            "ok": true,
+            "content": {
+              "detectedClass": "O(n)",
+              "isBottleneck": false
+            },
+            "metadata": {
+              "durationMs": 40
+            }
+          }
+        },
+        {
+          "nodeId": "tirion_refactor",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-30T03:43:06.222Z",
+          "endedAt": "2026-12-30T03:43:06.433Z",
+          "input": {
+            "id": "tool_call_cb837987-90fe-4ab7-8d80-66ab5a6de996",
+            "name": "profile_baseline",
+            "ok": true,
+            "content": {
+              "detectedClass": "O(n)",
+              "isBottleneck": false
+            },
+            "metadata": {
+              "durationMs": 40
+            }
+          },
+          "output": {
+            "id": "tool_call_3748895a-ce96-46b8-a052-2c580f8aa826",
+            "name": "tirion_refactor",
+            "ok": true,
+            "content": {
+              "sessionId": "tirion-sess-c41ddf12-4d9",
+              "outcome": "succeeded"
+            },
+            "metadata": {
+              "durationMs": 210
+            }
+          }
+        },
+        {
+          "nodeId": "shadow_verify",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-30T03:43:09.780Z",
+          "endedAt": "2026-12-30T03:43:09.904Z",
+          "input": {
+            "id": "tool_call_3748895a-ce96-46b8-a052-2c580f8aa826",
+            "name": "tirion_refactor",
+            "ok": true,
+            "content": {
+              "sessionId": "tirion-sess-c41ddf12-4d9",
+              "outcome": "succeeded"
+            },
+            "metadata": {
+              "durationMs": 210
+            }
+          },
+          "output": {
+            "id": "tool_call_381fa4c4-f083-46da-a301-a4d597a16e93",
+            "name": "shadow_verify",
+            "ok": true,
+            "content": {
+              "passedParity": true,
+              "speedup": 3.44
+            },
+            "metadata": {
+              "durationMs": 114
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_381fa4c4-f083-46da-a301-a4d597a16e93",
+            "name": "shadow_verify",
+            "ok": true,
+            "content": {
+              "passedParity": true,
+              "speedup": 3.44
+            },
+            "metadata": {
+              "durationMs": 114
+            }
+          }
+        },
+        {
+          "nodeId": "sonar_certify",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-30T03:43:09.909Z",
+          "endedAt": "2026-12-30T03:43:10.432Z",
+          "input": {
+            "id": "tool_call_381fa4c4-f083-46da-a301-a4d597a16e93",
+            "name": "shadow_verify",
+            "ok": true,
+            "content": {
+              "passedParity": true,
+              "speedup": 3.44
+            },
+            "metadata": {
+              "durationMs": 114
+            }
+          },
+          "output": {
+            "id": "tool_call_61978467-6277-47db-84d1-af70b7a7da60",
+            "name": "sonar_certify",
+            "ok": true,
+            "content": {
+              "finalPhase": "S6_CERTIFIED_PR",
+              "branchName": "nightshift/epoch-1/cohort-retention"
+            },
+            "metadata": {
+              "durationMs": 521
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_61978467-6277-47db-84d1-af70b7a7da60",
+            "name": "sonar_certify",
+            "ok": true,
+            "content": {
+              "finalPhase": "S6_CERTIFIED_PR",
+              "branchName": "nightshift/epoch-1/cohort-retention"
+            },
+            "metadata": {
+              "durationMs": 521
+            }
+          }
+        },
+        {
+          "nodeId": "handover_note",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-30T03:43:10.435Z",
+          "endedAt": "2026-12-30T03:43:10.515Z",
+          "input": "Target cohort-retention epoch 1 completed with outcome S6_CERTIFIED_PR.",
+          "output": {
+            "id": "run_610b477d-2844-4a3e-8cfa-bba4113fdcd4",
+            "agentId": "handover-writer",
+            "sessionId": "session_d36cd135-b40b-40a3-b32a-7bc5e68d53ea",
+            "traceId": "trace_a0f375a7-1e88-4264-b357-fca6c7fb7986",
+            "content": "Echo: Target cohort-retention epoch 1 completed with outcome S6_CERTIFIED_PR.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_610b477d-2844-4a3e-8cfa-bba4113fdcd4",
+          "runtimeTraceId": "trace_a0f375a7-1e88-4264-b357-fca6c7fb7986"
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-30T03:43:10.517Z",
+          "endedAt": "2026-12-30T03:43:10.519Z",
+          "input": {
+            "finalPhase": "S6_CERTIFIED_PR",
+            "branchName": "nightshift/epoch-1/cohort-retention"
+          },
+          "output": {
+            "finalPhase": "S6_CERTIFIED_PR",
+            "branchName": "nightshift/epoch-1/cohort-retention"
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "dec368cee497105b6ecef589e582f7d26594a4d7fc4a8666e2d1a6b070696492"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "order-reconciler": [
+    {
+      "invoices": [
+        { "orderId": "ORD-101", "customerId": "C-1", "subtotalCents": 2000, "discountCode": "SAVE10" },
+        { "orderId": "ORD-102", "customerId": "C-2", "subtotalCents": 5000 }
+      ],
+      "settlements": [
+        { "settlementId": "S-1", "orderId": "ORD-101", "settledCents": 1800 },
+        { "settlementId": "S-2", "orderId": "ORD-102", "settledCents": 5000 }
+      ],
+      "discounts": [{ "code": "SAVE10", "basisPoints": 1000 }]
+    }
+  ],
+  "cohort-retention": [
+    {
+      "targetDayWindow": 7,
+      "events": [
+        { "userId": "U-1", "cohortMonth": "2026-11", "dayOffset": 0, "revenueCents": 500 },
+        { "userId": "U-1", "cohortMonth": "2026-11", "dayOffset": 9, "revenueCents": 1200 },
+        { "userId": "U-2", "cohortMonth": "2026-11", "dayOffset": 2, "revenueCents": 300 }
+      ]
+    }
+  ],
+  "fx-ledger-rollup": [
+    {
+      "entries": [
+        { "entryId": "L-1", "accountCode": "ACCT_EU", "amountMinor": 1000, "rateNumerator": 108, "rateDenominator": 100 },
+        { "entryId": "L-2", "accountCode": "ACCT_JP", "amountMinor": 500, "rateNumerator": 100, "rateDenominator": 3 }
+      ]
+    }
+  ],
+  "catalog-facets": [
+    {
+      "query": "wireless pro",
+      "items": [
+        { "sku": "SKU-1", "title": "Wireless Pro Headphones", "tags": ["Audio", "Wireless"], "priceCents": 12900 },
+        { "sku": "SKU-2", "title": "Wired Studio Monitor", "tags": ["Audio"], "priceCents": 9900 }
+      ]
+    }
+  ],
+  "audit-export": [
+    {
+      "rows": [
+        { "eventId": "E-1", "actorId": "USR-9", "action": "CAPTURE", "amountCents": 4200, "note": "ok" },
+        { "eventId": "E-2", "actorId": "USR-4", "action": "REFUND", "amountCents": 1200, "note": "partial, approved" }
+      ]
+    }
+  ],
+  "acl-permissions": [
+    {
+      "roles": [
+        { "roleId": "viewer", "permissions": ["orders:read"], "inherits": [] },
+        { "roleId": "editor", "permissions": ["orders:write"], "inherits": ["viewer"] }
+      ],
+      "assignedRoles": ["editor"]
+    }
+  ]
+}

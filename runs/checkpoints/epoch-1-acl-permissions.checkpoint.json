@@ -1,0 +1,337 @@
+{
+  "workflowRunId": "workflow_run_b4ed9092-0566-4934-adaa-feca46c2b354",
+  "targetId": "acl-permissions",
+  "epoch": 1,
+  "savedAt": "2026-12-30T03:43:18.343Z",
+  "checkpoint": {
+    "id": "workflow_checkpoint_eb957310-6c61-493a-bda0-19cd761ccc8d",
+    "phase": "finished",
+    "superstep": 6,
+    "createdAt": "2026-12-30T03:43:18.343Z",
+    "completedNodeIds": [
+      "input",
+      "profile_baseline",
+      "tirion_refactor",
+      "shadow_verify",
+      "sonar_certify",
+      "handover_note",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "profile_baseline",
+      "tirion_refactor",
+      "shadow_verify",
+      "sonar_certify",
+      "handover_note",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-profile-baseline",
+      "profile-baseline-tirion-refactor",
+      "tirion-refactor-shadow-verify",
+      "shadow-verify-sonar-certify",
+      "sonar-certify-handover-note",
+      "handover-note-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "targetId": "acl-permissions",
+        "epoch": 1
+      },
+      "nodes": {
+        "input": {
+          "targetId": "acl-permissions",
+          "epoch": 1
+        },
+        "profile_baseline": {
+          "id": "tool_call_e5370a3f-23a5-4e0d-a848-54af30670757",
+          "name": "profile_baseline",
+          "ok": true,
+          "content": {
+            "detectedClass": "O(n)",
+            "isBottleneck": true
+          },
+          "metadata": {
+            "durationMs": 3802
+          }
+        },
+        "tirion_refactor": {
+          "id": "tool_call_d9c36835-25a3-4e7e-87d7-27d888f35574",
+          "name": "tirion_refactor",
+          "ok": true,
+          "content": {
+            "sessionId": "tirion-sess-e51ee40c-7cf",
+            "outcome": "succeeded"
+          },
+          "metadata": {
+            "durationMs": 200
+          }
+        },
+        "shadow_verify": {
+          "id": "tool_call_fae64533-cb06-4a8e-a711-a88f197b6d6e",
+          "name": "shadow_verify",
+          "ok": true,
+          "content": {
+            "passedParity": true,
+            "speedup": 732.1
+          },
+          "metadata": {
+            "durationMs": 129
+          }
+        },
+        "sonar_certify": {
+          "id": "tool_call_5d406111-6879-47b4-8726-1515e4bb6ec8",
+          "name": "sonar_certify",
+          "ok": true,
+          "content": {
+            "finalPhase": "S6_CERTIFIED_PR",
+            "branchName": "nightshift/epoch-1/acl-permissions"
+          },
+          "metadata": {
+            "durationMs": 161
+          }
+        },
+        "handover_note": {
+          "id": "run_f642885e-40de-4455-9c3b-151a421d3c1a",
+          "agentId": "handover-writer",
+          "sessionId": "session_4b121922-2316-4f18-9f67-5548a58f8c79",
+          "traceId": "trace_367ed68f-11d6-466f-b49e-b4eadcab464c",
+          "content": "Echo: Target acl-permissions epoch 1 completed with outcome S6_CERTIFIED_PR.",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "final": {
+          "finalPhase": "S6_CERTIFIED_PR",
+          "branchName": "nightshift/epoch-1/acl-permissions"
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-30T03:43:14.038Z",
+          "endedAt": "2026-12-30T03:43:14.038Z",
+          "input": {
+            "targetId": "acl-permissions",
+            "epoch": 1
+          },
+          "output": {
+            "targetId": "acl-permissions",
+            "epoch": 1
+          }
+        },
+        {
+          "nodeId": "profile_baseline",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-30T03:43:14.038Z",
+          "endedAt": "2026-12-30T03:43:17.841Z",
+          "input": {
+            "targetId": "acl-permissions",
+            "epoch": 1
+          },
+          "output": {
+            "id": "tool_call_e5370a3f-23a5-4e0d-a848-54af30670757",
+            "name": "profile_baseline",
+            "ok": true,
+            "content": {
+              "detectedClass": "O(n)",
+              "isBottleneck": true
+            },
+            "metadata": {
+              "durationMs": 3802
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_e5370a3f-23a5-4e0d-a848-54af30670757",
+            "name": "profile_baseline",
+            "ok": true,
+            "content": {
+              "detectedClass": "O(n)",
+              "isBottleneck": true
+            },
+            "metadata": {
+              "durationMs": 3802
+            }
+          }
+        },
+        {
+          "nodeId": "tirion_refactor",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-30T03:43:17.842Z",
+          "endedAt": "2026-12-30T03:43:18.043Z",
+          "input": {
+            "id": "tool_call_e5370a3f-23a5-4e0d-a848-54af30670757",
+            "name": "profile_baseline",
+            "ok": true,
+            "content": {
+              "detectedClass": "O(n)",
+              "isBottleneck": true
+            },
+            "metadata": {
+              "durationMs": 3802
+            }
+          },
+          "output": {
+            "id": "tool_call_d9c36835-25a3-4e7e-87d7-27d888f35574",
+            "name": "tirion_refactor",
+            "ok": true,
+            "content": {
+              "sessionId": "tirion-sess-e51ee40c-7cf",
+              "outcome": "succeeded"
+            },
+            "metadata": {
+              "durationMs": 200
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_d9c36835-25a3-4e7e-87d7-27d888f35574",
+            "name": "tirion_refactor",
+            "ok": true,
+            "content": {
+              "sessionId": "tirion-sess-e51ee40c-7cf",
+              "outcome": "succeeded"
+            },
+            "metadata": {
+              "durationMs": 200
+            }
+          }
+        },
+        {
+          "nodeId": "shadow_verify",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-30T03:43:18.045Z",
+          "endedAt": "2026-12-30T03:43:18.174Z",
+          "input": {
+            "id": "tool_call_d9c36835-25a3-4e7e-87d7-27d888f35574",
+            "name": "tirion_refactor",
+            "ok": true,
+            "content": {
+              "sessionId": "tirion-sess-e51ee40c-7cf",
+              "outcome": "succeeded"
+            },
+            "metadata": {
+              "durationMs": 200
+            }
+          },
+          "output": {
+            "id": "tool_call_fae64533-cb06-4a8e-a711-a88f197b6d6e",
+            "name": "shadow_verify",
+            "ok": true,
+            "content": {
+              "passedParity": true,
+              "speedup": 732.1
+            },
+            "metadata": {
+              "durationMs": 129
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_fae64533-cb06-4a8e-a711-a88f197b6d6e",
+            "name": "shadow_verify",
+            "ok": true,
+            "content": {
+              "passedParity": true,
+              "speedup": 732.1
+            },
+            "metadata": {
+              "durationMs": 129
+            }
+          }
+        },
+        {
+          "nodeId": "sonar_certify",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-30T03:43:18.174Z",
+          "endedAt": "2026-12-30T03:43:18.336Z",
+          "input": {
+            "id": "tool_call_fae64533-cb06-4a8e-a711-a88f197b6d6e",
+            "name": "shadow_verify",
+            "ok": true,
+            "content": {
+              "passedParity": true,
+              "speedup": 732.1
+            },
+            "metadata": {
+              "durationMs": 129
+            }
+          },
+          "output": {
+            "id": "tool_call_5d406111-6879-47b4-8726-1515e4bb6ec8",
+            "name": "sonar_certify",
+            "ok": true,
+            "content": {
+              "finalPhase": "S6_CERTIFIED_PR",
+              "branchName": "nightshift/epoch-1/acl-permissions"
+            },
+            "metadata": {
+              "durationMs": 161
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_5d406111-6879-47b4-8726-1515e4bb6ec8",
+            "name": "sonar_certify",
+            "ok": true,
+            "content": {
+              "finalPhase": "S6_CERTIFIED_PR",
+              "branchName": "nightshift/epoch-1/acl-permissions"
+            },
+            "metadata": {
+              "durationMs": 161
+            }
+          }
+        },
+        {
+          "nodeId": "handover_note",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-30T03:43:18.337Z",
+          "endedAt": "2026-12-30T03:43:18.341Z",
+          "input": "Target acl-permissions epoch 1 completed with outcome S6_CERTIFIED_PR.",
+          "output": {
+            "id": "run_f642885e-40de-4455-9c3b-151a421d3c1a",
+            "agentId": "handover-writer",
+            "sessionId": "session_4b121922-2316-4f18-9f67-5548a58f8c79",
+            "traceId": "trace_367ed68f-11d6-466f-b49e-b4eadcab464c",
+            "content": "Echo: Target acl-permissions epoch 1 completed with outcome S6_CERTIFIED_PR.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_f642885e-40de-4455-9c3b-151a421d3c1a",
+          "runtimeTraceId": "trace_367ed68f-11d6-466f-b49e-b4eadcab464c"
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-30T03:43:18.342Z",
+          "endedAt": "2026-12-30T03:43:18.342Z",
+          "input": {
+            "finalPhase": "S6_CERTIFIED_PR",
+            "branchName": "nightshift/epoch-1/acl-permissions"
+          },
+          "output": {
+            "finalPhase": "S6_CERTIFIED_PR",
+            "branchName": "nightshift/epoch-1/acl-permissions"
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "dec368cee497105b6ecef589e582f7d26594a4d7fc4a8666e2d1a6b070696492"
+  }
+}

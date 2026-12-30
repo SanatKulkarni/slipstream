@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Slipstream Pocket HUD — Overnight Big-O Wind Tunnel &amp; Shadow Twin</title>
+  <meta name="description" content="Live mobile telemetry, crash-safe Omega checkpoint monitor, and 7:00 AM swipeable PR handover for Slipstream Night Shift." />
+  <meta name="theme-color" content="#0c0f13" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@450;550;650&family=JetBrains+Mono:wght@450;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand-group">
+        <h1 class="brand-title">Slipstream</h1>
+        <p id="shift-meta-line" class="brand-subtitle">EPOCH 1 · CONNECTING...</p>
+      </div>
+      <div class="header-actions">
+        <div id="connection-chip" class="status-chip" role="status" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="connection-text">LIVE</span>
+        </div>
+        <button id="btn-toggle-pause" type="button" class="btn-control">Pause</button>
+      </div>
+    </header>
+
+    <section id="crash-alert-banner" class="alert-banner" hidden aria-live="assertive">
+      <strong id="crash-alert-title">HOST OFFLINE — CHECKPOINT LOCKED</strong>
+      <span id="crash-alert-detail">Waiting for Omega workflow process to reconnect...</span>
+    </section>
+
+    <section class="kpi-strip" aria-label="Night shift summary metrics">
+      <div class="kpi-box">
+        <span class="kpi-label">Certified Wins</span>
+        <span id="kpi-certified" class="kpi-value emerald">0</span>
+        <span id="kpi-rollbacks" class="kpi-sub">0 reverted</span>
+      </div>
+      <div class="kpi-box">
+        <span class="kpi-label">Compute Saved</span>
+        <span id="kpi-usd-saved" class="kpi-value">$0/mo</span>
+        <span id="kpi-crashes-fixed" class="kpi-sub">0 crashes fixed</span>
+      </div>
+      <div class="kpi-box">
+        <span class="kpi-label">Sonar Self-Heals</span>
+        <span id="kpi-sonar-heals" class="kpi-value">0</span>
+        <span id="kpi-tokens-saved" class="kpi-sub">0 tok trimmed</span>
+      </div>
+    </section>
+
+    <!-- VIEW 1: LIVE PIT-WALL -->
+    <main id="view-pitwall" class="view-panel">
+      <section class="panel-block" aria-labelledby="heading-relay">
+        <div class="panel-header">
+          <h2 id="heading-relay" class="panel-title">Omega 5-Agent Relay &amp; Checkpoint</h2>
+          <span id="heartbeat-clock" class="mono-tag">--:--:--</span>
+        </div>
+        <div id="agent-relay-strip" class="relay-strip">
+          <div class="relay-node" data-role="cartographer">Cartographer</div>
+          <div class="relay-node" data-role="wind-tunnel-profiler">Profiler</div>
+          <div class="relay-node" data-role="pit-crew-lead">Tirion CLI</div>
+          <div class="relay-node" data-role="shadow-twin">Shadow Twin</div>
+          <div class="relay-node" data-role="sonar-certifier">SonarQube</div>
+        </div>
+        <div class="checkpoint-line">
+          <span id="step-status-label" class="checkpoint-text">Waiting for telemetry...</span>
+          <div class="progress-track">
+            <div id="step-progress-bar" class="progress-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-block" aria-labelledby="heading-curve">
+        <div class="panel-header">
+          <h2 id="heading-curve" class="panel-title">Empirical Big-O Wind-Tunnel Curve</h2>
+          <span id="curve-speedup-tag" class="mono-tag">--</span>
+        </div>
+        <div id="curve-target-tabs" class="target-tabs" role="tablist"></div>
+        <div class="curve-stage">
+          <svg id="bigo-svg" viewBox="0 0 360 165" width="100%" height="100%" role="img" aria-label="Before and after P99 scaling latency chart"></svg>
+        </div>
+        <div class="curve-legend">
+          <div class="legend-pair">
+            <span class="legend-item"><span class="swatch coral"></span><span id="legend-base-class">main: --</span></span>
+            <span class="legend-item"><span class="swatch emerald"></span><span id="legend-cand-class">tirion: --</span></span>
+          </div>
+          <span id="legend-parity-tag" class="mono-tag">Parity: --</span>
+        </div>
+      </section>
+
+      <section class="panel-block" aria-labelledby="heading-modules">
+        <div class="panel-header">
+          <h2 id="heading-modules" class="panel-title">Service Endpoints Under Test</h2>
+          <span id="modules-count-tag" class="mono-tag">0 targets</span>
+        </div>
+        <div id="module-status-list" class="module-list"></div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: 7:00 AM MORNING HANDOVER -->
+    <section id="view-handover" class="view-panel" hidden>
+      <div class="panel-block voice-box">
+        <div class="panel-header">
+          <h2 class="panel-title">07:00 AM Pit-Engineer Audio Handover</h2>
+          <span class="mono-tag">25s Digest</span>
+        </div>
+        <button id="btn-voice-briefing" type="button" class="btn-voice">
+          <span id="voice-btn-label">Play Morning Voice Briefing</span>
+        </button>
+        <p id="voice-transcript-text" class="voice-transcript"></p>
+      </div>
+
+      <div class="panel-block">
+        <div class="panel-header">
+          <h2 class="panel-title">Certified Branches — Swipe or Tap to Approve</h2>
+          <span id="deck-counter-tag" class="mono-tag">0 / 0</span>
+        </div>
+        <div id="approval-deck-container"></div>
+      </div>
+
+      <div class="panel-block">
+        <div class="panel-header">
+          <h2 class="panel-title">Honest Rollbacks (Auto-Reverted Overnight)</h2>
+          <span class="mono-tag">Omega Quarantined</span>
+        </div>
+        <div id="honest-rollbacks-list" class="module-list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: BLACK BOX LOG -->
+    <section id="view-blackbox" class="view-panel" hidden>
+      <div class="panel-block">
+        <div class="panel-header">
+          <h2 class="panel-title">runs/night-shift.log</h2>
+          <span id="log-count-tag" class="mono-tag">0 events</span>
+        </div>
+        <div id="log-filter-bar" class="filter-bar">
+          <button type="button" class="target-tab is-selected" data-filter="all">All</button>
+          <button type="button" class="target-tab" data-filter="tirion">Tirion</button>
+          <button type="button" class="target-tab" data-filter="sonarqube">SonarQube</button>
+          <button type="button" class="target-tab" data-filter="rollback">Rollbacks</button>
+          <button type="button" class="target-tab" data-filter="system">System</button>
+        </div>
+        <div id="blackbox-log-feed" class="log-feed"></div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Primary Pocket HUD Views">
+    <div class="bottom-nav-inner">
+      <button id="nav-pitwall" type="button" class="nav-btn is-active" data-view="pitwall">Pit-Wall</button>
+      <button id="nav-handover" type="button" class="nav-btn" data-view="handover">7 AM Report</button>
+      <button id="nav-blackbox" type="button" class="nav-btn" data-view="blackbox">Black Box</button>
+    </div>
+  </nav>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+{
+  "workflowRunId": "workflow_run_b9a427f9-e405-4c34-ba3b-7356672adde3",
+  "targetId": "audit-export",
+  "epoch": 1,
+  "savedAt": "2026-12-30T03:43:14.034Z",
+  "checkpoint": {
+    "id": "workflow_checkpoint_fbe54894-cc50-4b45-b4ef-28c26bbee575",
+    "phase": "finished",
+    "superstep": 6,
+    "createdAt": "2026-12-30T03:43:14.034Z",
+    "completedNodeIds": [
+      "input",
+      "profile_baseline",
+      "tirion_refactor",
+      "shadow_verify",
+      "sonar_certify",
+      "handover_note",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "profile_baseline",
+      "tirion_refactor",
+      "shadow_verify",
+      "sonar_certify",
+      "handover_note",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-profile-baseline",
+      "profile-baseline-tirion-refactor",
+      "tirion-refactor-shadow-verify",
+      "shadow-verify-sonar-certify",
+      "sonar-certify-handover-note",
+      "handover-note-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "targetId": "audit-export",
+        "epoch": 1
+      },
+      "nodes": {
+        "input": {
+          "targetId": "audit-export",
+          "epoch": 1
+        },
+        "profile_baseline": {
+          "id": "tool_call_5014e96b-cf65-4f56-bacb-278e9b258a3b",
+          "name": "profile_baseline",
+          "ok": true,
+          "content": {
+            "detectedClass": "O(n^2)",
+            "isBottleneck": true
+          },
+          "metadata": {
+            "durationMs": 144
+          }
+        },
+        "tirion_refactor": {
+          "id": "tool_call_f8cb5351-03bf-4006-98ea-ce65965e184a",
+          "name": "tirion_refactor",
+          "ok": true,
+          "content": {
+            "sessionId": "tirion-sess-0e8cc23e-0a6",
+            "outcome": "succeeded"
+          },
+          "metadata": {
+            "durationMs": 199
+          }
+        },
+        "shadow_verify": {
+          "id": "tool_call_26584922-888d-4e33-b20c-dd3acaa4254f",
+          "name": "shadow_verify",
+          "ok": true,
+          "content": {
+            "passedParity": true,
+            "speedup": 3.66
+          },
+          "metadata": {
+            "durationMs": 132
+          }
+        },
+        "sonar_certify": {
+          "id": "tool_call_bdb47b1b-d4d8-4684-83d9-74bb06d313a9",
+          "name": "sonar_certify",
+          "ok": true,
+          "content": {
+            "finalPhase": "S6_CERTIFIED_PR",
+            "branchName": "nightshift/epoch-1/audit-export"
+          },
+          "metadata": {
+            "durationMs": 138
+          }
+        },
+        "handover_note": {
+          "id": "run_2907badb-b856-4ef4-84dc-94ab4e5f714a",
+          "agentId": "handover-writer",
+          "sessionId": "session_1fb92a11-bd4d-49df-873f-0794f0d3c9eb",
+          "traceId": "trace_3ab07af6-680e-48ed-8d0d-e606a54018c6",
+          "content": "Echo: Target audit-export epoch 1 completed with outcome S6_CERTIFIED_PR.",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "final": {
+          "finalPhase": "S6_CERTIFIED_PR",
+          "branchName": "nightshift/epoch-1/audit-export"
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-30T03:43:13.408Z",
+          "endedAt": "2026-12-30T03:43:13.408Z",
+          "input": {
+            "targetId": "audit-export",
+            "epoch": 1
+          },
+          "output": {
+            "targetId": "audit-export",
+            "epoch": 1
+          }
+        },
+        {
+          "nodeId": "profile_baseline",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-30T03:43:13.409Z",
+          "endedAt": "2026-12-30T03:43:13.553Z",
+          "input": {
+            "targetId": "audit-export",
+            "epoch": 1
+          },
+          "output": {
+            "id": "tool_call_5014e96b-cf65-4f56-bacb-278e9b258a3b",
+            "name": "profile_baseline",
+            "ok": true,
+            "content": {
+              "detectedClass": "O(n^2)",
+              "isBottleneck": true
+            },
+            "metadata": {
+              "durationMs": 144
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_5014e96b-cf65-4f56-bacb-278e9b258a3b",
+            "name": "profile_baseline",
+            "ok": true,
+            "content": {
+              "detectedClass": "O(n^2)",
+              "isBottleneck": true
+            },
+            "metadata": {
+              "durationMs": 144
+            }
+          }
+        },
+        {
+          "nodeId": "tirion_refactor",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-30T03:43:13.554Z",
+          "endedAt": "2026-12-30T03:43:13.753Z",
+          "input": {
+            "id": "tool_call_5014e96b-cf65-4f56-bacb-278e9b258a3b",
+            "name": "profile_baseline",
+            "ok": true,
+            "content": {
+              "detectedClass": "O(n^2)",
+              "isBottleneck": true
+            },
+            "metadata": {
+              "durationMs": 144
+            }
+          },
+          "output": {
+            "id": "tool_call_f8cb5351-03bf-4006-98ea-ce65965e184a",
+            "name": "tirion_refactor",
+            "ok": true,
+            "content": {
+              "sessionId": "tirion-sess-0e8cc23e-0a6",
+              "outcome": "succeeded"
+            },
+            "metadata": {
+              "durationMs": 199
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_f8cb5351-03bf-4006-98ea-ce65965e184a",
+            "name": "tirion_refactor",
+            "ok": true,
+            "content": {
+              "sessionId": "tirion-sess-0e8cc23e-0a6",
+              "outcome": "succeeded"
+            },
+            "metadata": {
+              "durationMs": 199
+            }
+          }
+        },
+        {
+          "nodeId": "shadow_verify",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-30T03:43:13.754Z",
+          "endedAt": "2026-12-30T03:43:13.886Z",
+          "input": {
+            "id": "tool_call_f8cb5351-03bf-4006-98ea-ce65965e184a",
+            "name": "tirion_refactor",
+            "ok": true,
+            "content": {
+              "sessionId": "tirion-sess-0e8cc23e-0a6",
+              "outcome": "succeeded"
+            },
+            "metadata": {
+              "durationMs": 199
+            }
+          },
+          "output": {
+            "id": "tool_call_26584922-888d-4e33-b20c-dd3acaa4254f",
+            "name": "shadow_verify",
+            "ok": true,
+            "content": {
+              "passedParity": true,
+              "speedup": 3.66
+            },
+            "metadata": {
+              "durationMs": 132
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_26584922-888d-4e33-b20c-dd3acaa4254f",
+            "name": "shadow_verify",
+            "ok": true,
+            "content": {
+              "passedParity": true,
+              "speedup": 3.66
+            },
+            "metadata": {
+              "durationMs": 132
+            }
+          }
+        },
+        {
+          "nodeId": "sonar_certify",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-30T03:43:13.887Z",
+          "endedAt": "2026-12-30T03:43:14.026Z",
+          "input": {
+            "id": "tool_call_26584922-888d-4e33-b20c-dd3acaa4254f",
+            "name": "shadow_verify",
+            "ok": true,
+            "content": {
+              "passedParity": true,
+              "speedup": 3.66
+            },
+            "metadata": {
+              "durationMs": 132
+            }
+          },
+          "output": {
+            "id": "tool_call_bdb47b1b-d4d8-4684-83d9-74bb06d313a9",
+            "name": "sonar_certify",
+            "ok": true,
+            "content": {
+              "finalPhase": "S6_CERTIFIED_PR",
+              "branchName": "nightshift/epoch-1/audit-export"
+            },
+            "metadata": {
+              "durationMs": 138
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_bdb47b1b-d4d8-4684-83d9-74bb06d313a9",
+            "name": "sonar_certify",
+            "ok": true,
+            "content": {
+              "finalPhase": "S6_CERTIFIED_PR",
+              "branchName": "nightshift/epoch-1/audit-export"
+            },
+            "metadata": {
+              "durationMs": 138
+            }
+          }
+        },
+        {
+          "nodeId": "handover_note",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-30T03:43:14.027Z",
+          "endedAt": "2026-12-30T03:43:14.031Z",
+          "input": "Target audit-export epoch 1 completed with outcome S6_CERTIFIED_PR.",
+          "output": {
+            "id": "run_2907badb-b856-4ef4-84dc-94ab4e5f714a",
+            "agentId": "handover-writer",
+            "sessionId": "session_1fb92a11-bd4d-49df-873f-0794f0d3c9eb",
+            "traceId": "trace_3ab07af6-680e-48ed-8d0d-e606a54018c6",
+            "content": "Echo: Target audit-export epoch 1 completed with outcome S6_CERTIFIED_PR.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_2907badb-b856-4ef4-84dc-94ab4e5f714a",
+          "runtimeTraceId": "trace_3ab07af6-680e-48ed-8d0d-e606a54018c6"
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-30T03:43:14.033Z",
+          "endedAt": "2026-12-30T03:43:14.033Z",
+          "input": {
+            "finalPhase": "S6_CERTIFIED_PR",
+            "branchName": "nightshift/epoch-1/audit-export"
+          },
+          "output": {
+            "finalPhase": "S6_CERTIFIED_PR",
+            "branchName": "nightshift/epoch-1/audit-export"
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "dec368cee497105b6ecef589e582f7d26594a4d7fc4a8666e2d1a6b070696492"
+  }
+}

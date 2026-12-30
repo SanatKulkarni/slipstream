@@ -1,0 +1,2160 @@
+{
+  "shiftId": "shift-2026-12-30",
+  "startedAt": "2026-12-30T03:43:04.589Z",
+  "lastPid": 25249,
+  "cleanExit": true,
+  "epoch": 1,
+  "records": {
+    "order-reconciler": {
+      "target": {
+        "id": "order-reconciler",
+        "name": "Order & Settlement Reconciler",
+        "relativeFilePath": "src/order-reconciler.ts",
+        "exportName": "reconcileOrders",
+        "routePath": "POST /v1/orders/reconcile",
+        "dailyRequestsEstimate": 85000,
+        "description": "Matches order invoices against payment settlements and promo discount rules."
+      },
+      "epoch": 1,
+      "phase": "S6_CERTIFIED_PR",
+      "stepNumber": 6,
+      "totalSteps": 6,
+      "tirionReceipts": [
+        {
+          "sessionId": "tirion-sess-eb49f819-d55",
+          "outcome": "succeeded",
+          "summaryText": "Indexed settlements and discount rules into O(1) Maps (O(n^2) -> O(n)) and hardened nullable discountCode inputs.",
+          "modifiedFiles": [
+            "src/order-reconciler.ts"
+          ],
+          "usage": {
+            "inputTokens": 2380,
+            "outputTokens": 820,
+            "estimatedSavedTokens": 1120,
+            "costUsd": 0.0089,
+            "durationMs": 487
+          },
+          "mode": "supervised-worker"
+        }
+      ],
+      "sonarHistory": [
+        {
+          "qualityGateStatus": "PASSED",
+          "cognitiveComplexityViolations": 0,
+          "securityHotspots": 0,
+          "codeSmells": 0,
+          "bugs": 0,
+          "issues": [],
+          "source": "local-static-gate"
+        }
+      ],
+      "updatedAt": "2026-12-30T03:43:06.085Z",
+      "baselineProfile": {
+        "detectedClass": "O(n)",
+        "rSquared": 0.9926,
+        "scalingRatioMaxToMin": 573.79,
+        "isBottleneck": false,
+        "points": [
+          {
+            "inputSize": 30,
+            "medianMs": 0.056,
+            "p95Ms": 0.307,
+            "p99Ms": 0.307,
+            "heapDeltaKb": 54
+          },
+          {
+            "inputSize": 120,
+            "medianMs": 0.417,
+            "p95Ms": 0.562,
+            "p99Ms": 0.562,
+            "heapDeltaKb": 389
+          },
+          {
+            "inputSize": 450,
+            "medianMs": 3.562,
+            "p95Ms": 3.761,
+            "p99Ms": 3.761,
+            "heapDeltaKb": 2150
+          },
+          {
+            "inputSize": 1100,
+            "medianMs": 16.405,
+            "p95Ms": 33.787,
+            "p99Ms": 33.787,
+            "heapDeltaKb": 0
+          },
+          {
+            "inputSize": 2200,
+            "medianMs": 32.132,
+            "p95Ms": 41.27,
+            "p99Ms": 41.27,
+            "heapDeltaKb": 0
+          }
+        ],
+        "hotspotSummary": "reconcileOrders · fitted O(n) (R²=0.993, 573.79x growth, peak P99=41.3ms)"
+      },
+      "shadowReport": {
+        "totalPayloads": 1000,
+        "completedPayloads": 1000,
+        "parityMatches": 878,
+        "parityPct": 100,
+        "mismatches": [],
+        "edgeCrashesFound": [
+          {
+            "payloadIndex": 9,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 11,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 14,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 16,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 24,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 38,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 40,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 44,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 49,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 77,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 80,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 92,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 98,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 100,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 108,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 112,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 121,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 141,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 149,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 155,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 162,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 163,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 176,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 186,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 190,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 202,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 208,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 218,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 220,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 229,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 232,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 236,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 238,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 239,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 243,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 256,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 258,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 265,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 266,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 275,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 288,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 293,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 296,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 304,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 321,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 324,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 341,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 342,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 349,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 363,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 371,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 372,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 373,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 382,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 390,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 398,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 406,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 415,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 417,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 435,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 441,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 457,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 459,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 460,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 467,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 472,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 476,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 479,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 480,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 486,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 499,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 509,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 512,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 513,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 522,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 524,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 529,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 532,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 542,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 546,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 562,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 571,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 577,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 584,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 596,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 607,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 609,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 616,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 620,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 622,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 640,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 649,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 656,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 661,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 688,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 724,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 727,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 733,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 751,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 767,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 777,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 803,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 815,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 828,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 831,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 832,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 867,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 869,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 870,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 893,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 896,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 897,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 901,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 908,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 912,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 921,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 932,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 938,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 942,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 971,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 975,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          },
+          {
+            "payloadIndex": 987,
+            "mutationKind": "nullable-optional",
+            "errorMessage": "TypeError: Cannot read properties of null (reading 'trim')",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"coupon\":\"__undefined__\",\"discountCode\":null,\"discounts\":[{\"basisPoints\":1000,\"code\":\"SAVE10\"}],\"invoices\":[{\"customerId\":\"C-1\",\"discoun..."
+          }
+        ],
+        "passedParity": true
+      },
+      "candidateProfile": {
+        "detectedClass": "O(n)",
+        "rSquared": 0.9933,
+        "scalingRatioMaxToMin": 54.45,
+        "isBottleneck": false,
+        "points": [
+          {
+            "inputSize": 30,
+            "medianMs": 0.02,
+            "p95Ms": 0.035,
+            "p99Ms": 0.035,
+            "heapDeltaKb": 44
+          },
+          {
+            "inputSize": 120,
+            "medianMs": 0.09,
+            "p95Ms": 0.116,
+            "p99Ms": 0.116,
+            "heapDeltaKb": 176
+          },
+          {
+            "inputSize": 450,
+            "medianMs": 0.281,
+            "p95Ms": 0.358,
+            "p99Ms": 0.358,
+            "heapDeltaKb": 514
+          },
+          {
+            "inputSize": 1100,
+            "medianMs": 0.631,
+            "p95Ms": 0.766,
+            "p99Ms": 0.766,
+            "heapDeltaKb": 1231
+          },
+          {
+            "inputSize": 2200,
+            "medianMs": 1.089,
+            "p95Ms": 1.198,
+            "p99Ms": 1.198,
+            "heapDeltaKb": 2539
+          }
+        ],
+        "hotspotSummary": "reconcileOrders:candidate · fitted O(n) (R²=0.993, 54.45x growth, peak P99=1.2ms)"
+      },
+      "costImpact": {
+        "baselineP99Ms": 41.27,
+        "candidateP99Ms": 1.2,
+        "speedupFactor": 34.45,
+        "latencyReductionPct": 97.1,
+        "heapReductionPct": 0,
+        "estimatedMonthlyCpuHoursSaved": 28.4,
+        "estimatedMonthlyUsdSaved": 1.38
+      },
+      "branchName": "nightshift/epoch-1/order-reconciler",
+      "commitSha": "4aadac3"
+    },
+    "cohort-retention": {
+      "target": {
+        "id": "cohort-retention",
+        "name": "Cohort Retention Analytics",
+        "relativeFilePath": "src/cohort-retention.ts",
+        "exportName": "computeCohortRetention",
+        "routePath": "POST /v1/analytics/cohorts",
+        "dailyRequestsEstimate": 42000,
+        "description": "Aggregates D7/D30 user retention and cohort revenue across activity logs."
+      },
+      "epoch": 1,
+      "phase": "S6_CERTIFIED_PR",
+      "stepNumber": 6,
+      "totalSteps": 6,
+      "tirionReceipts": [
+        {
+          "sessionId": "tirion-sess-c41ddf12-4d9",
+          "outcome": "succeeded",
+          "summaryText": "Collapsed nested O(n^2) user/cohort scans into a single-pass Map<string, Set> aggregator.",
+          "modifiedFiles": [
+            "src/cohort-retention.ts"
+          ],
+          "usage": {
+            "inputTokens": 2380,
+            "outputTokens": 820,
+            "estimatedSavedTokens": 1120,
+            "costUsd": 0.0089,
+            "durationMs": 203
+          },
+          "mode": "supervised-worker"
+        },
+        {
+          "sessionId": "tirion-sess-c41ddf12-4d9",
+          "resumedFromSessionId": "tirion-sess-c41ddf12-4d9",
+          "outcome": "succeeded",
+          "summaryText": "Decomposed single-pass cohort aggregator into pure helpers (recordCohortEvent, toCohortSummary) reducing SonarQube S3776 Cognitive Complexity from 19 to 5.",
+          "modifiedFiles": [
+            "src/cohort-retention.ts"
+          ],
+          "usage": {
+            "inputTokens": 1140,
+            "outputTokens": 490,
+            "estimatedSavedTokens": 980,
+            "costUsd": 0.0042,
+            "durationMs": 226
+          },
+          "mode": "supervised-worker"
+        }
+      ],
+      "sonarHistory": [
+        {
+          "qualityGateStatus": "FAILED",
+          "cognitiveComplexityViolations": 1,
+          "securityHotspots": 0,
+          "codeSmells": 1,
+          "bugs": 0,
+          "issues": [
+            {
+              "key": "local-S3776-src/cohort-retention.ts-21",
+              "rule": "typescript:S3776",
+              "severity": "CRITICAL",
+              "message": "Refactor 'computeCohortRetention' to reduce its Cognitive Complexity from 36 to the 15 allowed.",
+              "line": 21,
+              "component": "src/cohort-retention.ts"
+            }
+          ],
+          "source": "local-static-gate"
+        },
+        {
+          "qualityGateStatus": "PASSED",
+          "cognitiveComplexityViolations": 0,
+          "securityHotspots": 0,
+          "codeSmells": 0,
+          "bugs": 0,
+          "issues": [],
+          "source": "local-static-gate"
+        }
+      ],
+      "updatedAt": "2026-12-30T03:43:10.430Z",
+      "baselineProfile": {
+        "detectedClass": "O(n)",
+        "rSquared": 0.9618,
+        "scalingRatioMaxToMin": 115.14,
+        "isBottleneck": false,
+        "points": [
+          {
+            "inputSize": 30,
+            "medianMs": 0.022,
+            "p95Ms": 0.043,
+            "p99Ms": 0.043,
+            "heapDeltaKb": 69
+          },
+          {
+            "inputSize": 120,
+            "medianMs": 0.076,
+            "p95Ms": 0.097,
+            "p99Ms": 0.097,
+            "heapDeltaKb": 193
+          },
+          {
+            "inputSize": 450,
+            "medianMs": 0.458,
+            "p95Ms": 0.463,
+            "p99Ms": 0.463,
+            "heapDeltaKb": 698
+          },
+          {
+            "inputSize": 1100,
+            "medianMs": 1.736,
+            "p95Ms": 2.867,
+            "p99Ms": 2.867,
+            "heapDeltaKb": 1714
+          },
+          {
+            "inputSize": 2200,
+            "medianMs": 2.533,
+            "p95Ms": 3.601,
+            "p99Ms": 3.601,
+            "heapDeltaKb": 961
+          }
+        ],
+        "hotspotSummary": "computeCohortRetention · fitted O(n) (R²=0.962, 115.14x growth, peak P99=3.6ms)"
+      },
+      "shadowReport": {
+        "totalPayloads": 1000,
+        "completedPayloads": 1000,
+        "parityMatches": 1000,
+        "parityPct": 100,
+        "mismatches": [],
+        "edgeCrashesFound": [],
+        "passedParity": true
+      },
+      "candidateProfile": {
+        "detectedClass": "O(n)",
+        "rSquared": 0.9378,
+        "scalingRatioMaxToMin": 28.94,
+        "isBottleneck": false,
+        "points": [
+          {
+            "inputSize": 30,
+            "medianMs": 0.018,
+            "p95Ms": 0.042,
+            "p99Ms": 0.042,
+            "heapDeltaKb": 37
+          },
+          {
+            "inputSize": 120,
+            "medianMs": 0.046,
+            "p95Ms": 0.059,
+            "p99Ms": 0.059,
+            "heapDeltaKb": 94
+          },
+          {
+            "inputSize": 450,
+            "medianMs": 0.178,
+            "p95Ms": 0.21,
+            "p99Ms": 0.21,
+            "heapDeltaKb": 340
+          },
+          {
+            "inputSize": 1100,
+            "medianMs": 0.391,
+            "p95Ms": 0.429,
+            "p99Ms": 0.429,
+            "heapDeltaKb": 800
+          },
+          {
+            "inputSize": 2200,
+            "medianMs": 0.521,
+            "p95Ms": 0.569,
+            "p99Ms": 0.569,
+            "heapDeltaKb": 1376
+          }
+        ],
+        "hotspotSummary": "computeCohortRetention:repaired · fitted O(n) (R²=0.938, 28.94x growth, peak P99=0.6ms)"
+      },
+      "costImpact": {
+        "baselineP99Ms": 3.6,
+        "candidateP99Ms": 0.57,
+        "speedupFactor": 6.33,
+        "latencyReductionPct": 84.2,
+        "heapReductionPct": 0,
+        "estimatedMonthlyCpuHoursSaved": 1.1,
+        "estimatedMonthlyUsdSaved": 0.05
+      },
+      "branchName": "nightshift/epoch-1/cohort-retention",
+      "commitSha": "723188b"
+    },
+    "fx-ledger-rollup": {
+      "target": {
+        "id": "fx-ledger-rollup",
+        "name": "Multi-Currency FX Ledger Rollup",
+        "relativeFilePath": "src/fx-ledger-rollup.ts",
+        "exportName": "rollupMultiCurrencyLedger",
+        "routePath": "POST /v1/ledger/fx-rollup",
+        "dailyRequestsEstimate": 64000,
+        "description": "Converts multi-currency ledger legs into settlement minor units with exact precision."
+      },
+      "epoch": 1,
+      "phase": "S6_ROLLED_BACK",
+      "stepNumber": 6,
+      "totalSteps": 6,
+      "tirionReceipts": [
+        {
+          "sessionId": "tirion-sess-b655dc07-164",
+          "outcome": "succeeded",
+          "summaryText": "Replaced O(n^2) account re-scanning and object spread cloning with single-pass Map accumulation and fast numeric conversion.",
+          "modifiedFiles": [
+            "src/fx-ledger-rollup.ts"
+          ],
+          "usage": {
+            "inputTokens": 2380,
+            "outputTokens": 820,
+            "estimatedSavedTokens": 1120,
+            "costUsd": 0.0089,
+            "durationMs": 248
+          },
+          "mode": "supervised-worker"
+        }
+      ],
+      "sonarHistory": [],
+      "updatedAt": "2026-12-30T03:43:12.802Z",
+      "baselineProfile": {
+        "detectedClass": "O(n^2)",
+        "rSquared": 0.9897,
+        "scalingRatioMaxToMin": 5098.02,
+        "isBottleneck": true,
+        "points": [
+          {
+            "inputSize": 30,
+            "medianMs": 0.059,
+            "p95Ms": 0.074,
+            "p99Ms": 0.074,
+            "heapDeltaKb": 145
+          },
+          {
+            "inputSize": 120,
+            "medianMs": 0.798,
+            "p95Ms": 5.778,
+            "p99Ms": 5.778,
+            "heapDeltaKb": 0
+          },
+          {
+            "inputSize": 450,
+            "medianMs": 5.407,
+            "p95Ms": 9.596,
+            "p99Ms": 9.596,
+            "heapDeltaKb": 11329
+          },
+          {
+            "inputSize": 1100,
+            "medianMs": 44.621,
+            "p95Ms": 50.718,
+            "p99Ms": 50.718,
+            "heapDeltaKb": 1091
+          },
+          {
+            "inputSize": 2200,
+            "medianMs": 300.783,
+            "p95Ms": 337.725,
+            "p99Ms": 337.725,
+            "heapDeltaKb": 0
+          }
+        ],
+        "hotspotSummary": "rollupMultiCurrencyLedger · fitted O(n^2) (R²=0.990, 5098.02x growth, peak P99=337.7ms)"
+      },
+      "shadowReport": {
+        "totalPayloads": 1000,
+        "completedPayloads": 1000,
+        "parityMatches": 999,
+        "parityPct": 99.9,
+        "mismatches": [
+          {
+            "payloadIndex": 714,
+            "mutationKind": "currency-split-rounding",
+            "reason": "Output value diverged from baseline main branch",
+            "baselineSample": "{\"accountTotals\":{\"SPLIT_SETTLEMENT\":11200},\"totalConvertedMinor\":11200}",
+            "candidateSample": "{\"accountTotals\":{\"SPLIT_SETTLEMENT\":11199},\"totalConvertedMinor\":11199}",
+            "payloadPreview": "{\"currency\":\"JPY_USD_SPLIT\",\"entries\":[{\"accountCode\":\"ACCT_EU\",\"amountMinor\":1000,\"entryId\":\"L-1\",\"rateDenominator\":100,\"rateNumerator\":..."
+          }
+        ],
+        "edgeCrashesFound": [],
+        "passedParity": false
+      },
+      "candidateProfile": {
+        "detectedClass": "O(n)",
+        "rSquared": 0.9774,
+        "scalingRatioMaxToMin": 58.57,
+        "isBottleneck": false,
+        "points": [
+          {
+            "inputSize": 30,
+            "medianMs": 0.028,
+            "p95Ms": 0.06,
+            "p99Ms": 0.06,
+            "heapDeltaKb": 28
+          },
+          {
+            "inputSize": 120,
+            "medianMs": 0.16,
+            "p95Ms": 0.236,
+            "p99Ms": 0.236,
+            "heapDeltaKb": 116
+          },
+          {
+            "inputSize": 450,
+            "medianMs": 0.564,
+            "p95Ms": 0.705,
+            "p99Ms": 0.705,
+            "heapDeltaKb": 459
+          },
+          {
+            "inputSize": 1100,
+            "medianMs": 0.987,
+            "p95Ms": 3.418,
+            "p99Ms": 3.418,
+            "heapDeltaKb": 0
+          },
+          {
+            "inputSize": 2200,
+            "medianMs": 1.64,
+            "p95Ms": 2.235,
+            "p99Ms": 2.235,
+            "heapDeltaKb": 1906
+          }
+        ],
+        "hotspotSummary": "rollupMultiCurrencyLedger:candidate · fitted O(n) (R²=0.977, 58.57x growth, peak P99=2.2ms)"
+      },
+      "costImpact": {
+        "baselineP99Ms": 337.73,
+        "candidateP99Ms": 2.23,
+        "speedupFactor": 151.11,
+        "latencyReductionPct": 99.3,
+        "heapReductionPct": 0,
+        "estimatedMonthlyCpuHoursSaved": 178.9,
+        "estimatedMonthlyUsdSaved": 8.68
+      },
+      "rollbackReason": "Shadow Twin caught output mismatch on payload #714 (currency-split-rounding): baseline {\"accountTotals\":{\"SPLIT_SETTLEMENT\":11200},\"totalConvertedMinor\":11200} vs candidate {\"accountTotals\":{\"SPLIT_SETTLEMENT\":11199},\"totalConvertedMinor\":11199}",
+      "quarantineMemoryId": "mem_ec70888f-6f14-4251-b5ea-7d03c0b94396"
+    },
+    "catalog-facets": {
+      "target": {
+        "id": "catalog-facets",
+        "name": "Catalog Search & Facet Aggregator",
+        "relativeFilePath": "src/catalog-facets.ts",
+        "exportName": "computeCatalogFacets",
+        "routePath": "GET /v1/catalog/facets",
+        "dailyRequestsEstimate": 190000,
+        "description": "Filters product titles by multi-token search and aggregates sorted facet counts."
+      },
+      "epoch": 1,
+      "phase": "S6_CERTIFIED_PR",
+      "stepNumber": 6,
+      "totalSteps": 6,
+      "tirionReceipts": [
+        {
+          "sessionId": "tirion-sess-087fdbe5-5b6",
+          "outcome": "succeeded",
+          "summaryText": "Eliminated inner-loop RegExp compilation and O(n^2) facet array `.find()` in favor of normalized token matching and Map frequency counting.",
+          "modifiedFiles": [
+            "src/catalog-facets.ts"
+          ],
+          "usage": {
+            "inputTokens": 2380,
+            "outputTokens": 820,
+            "estimatedSavedTokens": 1120,
+            "costUsd": 0.0089,
+            "durationMs": 164
+          },
+          "mode": "supervised-worker"
+        }
+      ],
+      "sonarHistory": [
+        {
+          "qualityGateStatus": "PASSED",
+          "cognitiveComplexityViolations": 0,
+          "securityHotspots": 0,
+          "codeSmells": 0,
+          "bugs": 0,
+          "issues": [],
+          "source": "local-static-gate"
+        }
+      ],
+      "updatedAt": "2026-12-30T03:43:13.385Z",
+      "baselineProfile": {
+        "detectedClass": "O(n)",
+        "rSquared": 0.9141,
+        "scalingRatioMaxToMin": 42.05,
+        "isBottleneck": false,
+        "points": [
+          {
+            "inputSize": 30,
+            "medianMs": 0.174,
+            "p95Ms": 0.396,
+            "p99Ms": 0.396,
+            "heapDeltaKb": 183
+          },
+          {
+            "inputSize": 120,
+            "medianMs": 0.953,
+            "p95Ms": 1.201,
+            "p99Ms": 1.201,
+            "heapDeltaKb": 689
+          },
+          {
+            "inputSize": 450,
+            "medianMs": 3.522,
+            "p95Ms": 6.661,
+            "p99Ms": 6.661,
+            "heapDeltaKb": 2361
+          },
+          {
+            "inputSize": 1100,
+            "medianMs": 3.594,
+            "p95Ms": 9.374,
+            "p99Ms": 9.374,
+            "heapDeltaKb": 3781
+          },
+          {
+            "inputSize": 2200,
+            "medianMs": 7.317,
+            "p95Ms": 10.009,
+            "p99Ms": 10.009,
+            "heapDeltaKb": 0
+          }
+        ],
+        "hotspotSummary": "computeCatalogFacets · fitted O(n) (R²=0.914, 42.05x growth, peak P99=10.0ms)"
+      },
+      "shadowReport": {
+        "totalPayloads": 1000,
+        "completedPayloads": 1000,
+        "parityMatches": 1000,
+        "parityPct": 100,
+        "mismatches": [],
+        "edgeCrashesFound": [],
+        "passedParity": true
+      },
+      "candidateProfile": {
+        "detectedClass": "O(n)",
+        "rSquared": 0.9812,
+        "scalingRatioMaxToMin": 21.22,
+        "isBottleneck": false,
+        "points": [
+          {
+            "inputSize": 30,
+            "medianMs": 0.108,
+            "p95Ms": 0.146,
+            "p99Ms": 0.146,
+            "heapDeltaKb": 209
+          },
+          {
+            "inputSize": 120,
+            "medianMs": 0.328,
+            "p95Ms": 0.599,
+            "p99Ms": 0.599,
+            "heapDeltaKb": 758
+          },
+          {
+            "inputSize": 450,
+            "medianMs": 0.776,
+            "p95Ms": 0.829,
+            "p99Ms": 0.829,
+            "heapDeltaKb": 1805
+          },
+          {
+            "inputSize": 1100,
+            "medianMs": 1.436,
+            "p95Ms": 1.644,
+            "p99Ms": 1.644,
+            "heapDeltaKb": 2601
+          },
+          {
+            "inputSize": 2200,
+            "medianMs": 2.292,
+            "p95Ms": 2.548,
+            "p99Ms": 2.548,
+            "heapDeltaKb": 4191
+          }
+        ],
+        "hotspotSummary": "computeCatalogFacets:candidate · fitted O(n) (R²=0.981, 21.22x growth, peak P99=2.5ms)"
+      },
+      "costImpact": {
+        "baselineP99Ms": 10.01,
+        "candidateP99Ms": 2.55,
+        "speedupFactor": 3.93,
+        "latencyReductionPct": 74.5,
+        "heapReductionPct": 0,
+        "estimatedMonthlyCpuHoursSaved": 11.8,
+        "estimatedMonthlyUsdSaved": 0.57
+      },
+      "branchName": "nightshift/epoch-1/catalog-facets",
+      "commitSha": "9c6eb10"
+    },
+    "audit-export": {
+      "target": {
+        "id": "audit-export",
+        "name": "Compliance Audit CSV Streamer",
+        "relativeFilePath": "src/audit-export.ts",
+        "exportName": "buildAuditTrailCsv",
+        "routePath": "POST /v1/audit/export",
+        "dailyRequestsEstimate": 28000,
+        "description": "Serializes compliance audit logs into RFC-4180 CSV digests with rolling checksums."
+      },
+      "epoch": 1,
+      "phase": "S6_CERTIFIED_PR",
+      "stepNumber": 6,
+      "totalSteps": 6,
+      "tirionReceipts": [
+        {
+          "sessionId": "tirion-sess-0e8cc23e-0a6",
+          "outcome": "succeeded",
+          "summaryText": "Replaced O(n^2) `[...lines, line]` spread reallocation inside CSV loop with pre-allocated array `.push()` builder.",
+          "modifiedFiles": [
+            "src/audit-export.ts"
+          ],
+          "usage": {
+            "inputTokens": 2380,
+            "outputTokens": 820,
+            "estimatedSavedTokens": 1120,
+            "costUsd": 0.0089,
+            "durationMs": 188
+          },
+          "mode": "supervised-worker"
+        }
+      ],
+      "sonarHistory": [
+        {
+          "qualityGateStatus": "PASSED",
+          "cognitiveComplexityViolations": 0,
+          "securityHotspots": 0,
+          "codeSmells": 0,
+          "bugs": 0,
+          "issues": [],
+          "source": "local-static-gate"
+        }
+      ],
+      "updatedAt": "2026-12-30T03:43:14.025Z",
+      "baselineProfile": {
+        "detectedClass": "O(n^2)",
+        "rSquared": 0.9887,
+        "scalingRatioMaxToMin": 39.65,
+        "isBottleneck": true,
+        "points": [
+          {
+            "inputSize": 30,
+            "medianMs": 0.39,
+            "p95Ms": 0.51,
+            "p99Ms": 0.51,
+            "heapDeltaKb": 512
+          },
+          {
+            "inputSize": 120,
+            "medianMs": 1.333,
+            "p95Ms": 1.642,
+            "p99Ms": 1.642,
+            "heapDeltaKb": 2580
+          },
+          {
+            "inputSize": 450,
+            "medianMs": 2.804,
+            "p95Ms": 3.257,
+            "p99Ms": 3.257,
+            "heapDeltaKb": 0
+          },
+          {
+            "inputSize": 1100,
+            "medianMs": 5.016,
+            "p95Ms": 5.884,
+            "p99Ms": 5.884,
+            "heapDeltaKb": 0
+          },
+          {
+            "inputSize": 2200,
+            "medianMs": 15.462,
+            "p95Ms": 21.323,
+            "p99Ms": 21.323,
+            "heapDeltaKb": 12827
+          }
+        ],
+        "hotspotSummary": "buildAuditTrailCsv · fitted O(n^2) (R²=0.989, 39.65x growth, peak P99=21.3ms)"
+      },
+      "shadowReport": {
+        "totalPayloads": 1000,
+        "completedPayloads": 1000,
+        "parityMatches": 1000,
+        "parityPct": 100,
+        "mismatches": [],
+        "edgeCrashesFound": [],
+        "passedParity": true
+      },
+      "candidateProfile": {
+        "detectedClass": "O(n)",
+        "rSquared": 0.9891,
+        "scalingRatioMaxToMin": 21.71,
+        "isBottleneck": false,
+        "points": [
+          {
+            "inputSize": 30,
+            "medianMs": 0.186,
+            "p95Ms": 0.216,
+            "p99Ms": 0.216,
+            "heapDeltaKb": 440
+          },
+          {
+            "inputSize": 120,
+            "medianMs": 0.66,
+            "p95Ms": 0.764,
+            "p99Ms": 0.764,
+            "heapDeltaKb": 1761
+          },
+          {
+            "inputSize": 450,
+            "medianMs": 0.816,
+            "p95Ms": 2.52,
+            "p99Ms": 2.52,
+            "heapDeltaKb": 3128
+          },
+          {
+            "inputSize": 1100,
+            "medianMs": 2.001,
+            "p95Ms": 2.143,
+            "p99Ms": 2.143,
+            "heapDeltaKb": 1929
+          },
+          {
+            "inputSize": 2200,
+            "medianMs": 4.038,
+            "p95Ms": 5.82,
+            "p99Ms": 5.82,
+            "heapDeltaKb": 0
+          }
+        ],
+        "hotspotSummary": "buildAuditTrailCsv:candidate · fitted O(n) (R²=0.989, 21.71x growth, peak P99=5.8ms)"
+      },
+      "costImpact": {
+        "baselineP99Ms": 21.32,
+        "candidateP99Ms": 5.82,
+        "speedupFactor": 3.66,
+        "latencyReductionPct": 72.7,
+        "heapReductionPct": 100,
+        "estimatedMonthlyCpuHoursSaved": 3.6,
+        "estimatedMonthlyUsdSaved": 0.21
+      },
+      "branchName": "nightshift/epoch-1/audit-export",
+      "commitSha": "6c83607"
+    },
+    "acl-permissions": {
+      "target": {
+        "id": "acl-permissions",
+        "name": "Hierarchical RBAC Permission Resolver",
+        "relativeFilePath": "src/acl-permissions.ts",
+        "exportName": "resolveRolePermissions",
+        "routePath": "POST /v1/iam/permissions/resolve",
+        "dailyRequestsEstimate": 310000,
+        "description": "Expands inherited RBAC permissions across nested organizational role graphs."
+      },
+      "epoch": 1,
+      "phase": "S6_CERTIFIED_PR",
+      "stepNumber": 6,
+      "totalSteps": 6,
+      "tirionReceipts": [
+        {
+          "sessionId": "tirion-sess-e51ee40c-7cf",
+          "outcome": "succeeded",
+          "summaryText": "Added cycle-safe Map memoization across diamond RBAC DAG traversal and replaced plain-object attribute lookup with prototype-safe Map.",
+          "modifiedFiles": [
+            "src/acl-permissions.ts"
+          ],
+          "usage": {
+            "inputTokens": 2380,
+            "outputTokens": 820,
+            "estimatedSavedTokens": 1120,
+            "costUsd": 0.0089,
+            "durationMs": 190
+          },
+          "mode": "supervised-worker"
+        }
+      ],
+      "sonarHistory": [
+        {
+          "qualityGateStatus": "PASSED",
+          "cognitiveComplexityViolations": 0,
+          "securityHotspots": 0,
+          "codeSmells": 0,
+          "bugs": 0,
+          "issues": [],
+          "source": "local-static-gate"
+        }
+      ],
+      "updatedAt": "2026-12-30T03:43:18.334Z",
+      "baselineProfile": {
+        "detectedClass": "O(n)",
+        "rSquared": 0.9976,
+        "scalingRatioMaxToMin": 8.07,
+        "isBottleneck": true,
+        "points": [
+          {
+            "inputSize": 30,
+            "medianMs": 42.279,
+            "p95Ms": 49.572,
+            "p99Ms": 49.572,
+            "heapDeltaKb": 0
+          },
+          {
+            "inputSize": 120,
+            "medianMs": 42.779,
+            "p95Ms": 43.81,
+            "p99Ms": 43.81,
+            "heapDeltaKb": 0
+          },
+          {
+            "inputSize": 450,
+            "medianMs": 105.436,
+            "p95Ms": 105.794,
+            "p99Ms": 105.794,
+            "heapDeltaKb": 2509
+          },
+          {
+            "inputSize": 1100,
+            "medianMs": 190.488,
+            "p95Ms": 191.413,
+            "p99Ms": 191.413,
+            "heapDeltaKb": 1341
+          },
+          {
+            "inputSize": 2200,
+            "medianMs": 341.038,
+            "p95Ms": 368.248,
+            "p99Ms": 368.248,
+            "heapDeltaKb": 0
+          }
+        ],
+        "hotspotSummary": "resolveRolePermissions · fitted O(n) (R²=0.998, 8.07x growth, peak P99=368.2ms)"
+      },
+      "shadowReport": {
+        "totalPayloads": 1000,
+        "completedPayloads": 1000,
+        "parityMatches": 951,
+        "parityPct": 100,
+        "mismatches": [],
+        "edgeCrashesFound": [
+          {
+            "payloadIndex": 4,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 102,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 110,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 116,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 122,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 142,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 156,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 204,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 216,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 228,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 242,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 254,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 268,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 302,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 322,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 332,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 364,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 368,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 394,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 410,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 464,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 520,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 632,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 646,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 672,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 682,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 694,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 700,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 716,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 748,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 770,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 776,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 794,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 804,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 816,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 830,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 846,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 886,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 902,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 916,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 918,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 926,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 928,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 946,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 960,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 972,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 978,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 980,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          },
+          {
+            "payloadIndex": 990,
+            "mutationKind": "proto-key-injection",
+            "errorMessage": "TypeError: Unsafe prototype property accessed: constructor",
+            "fixedInCandidate": true,
+            "payloadPreview": "{\"assignedRoles\":[\"editor\"],\"attributeKey\":\"constructor\",\"roleKey\":\"prototype\",\"roles\":[{\"inherits\":[],\"permissions\":[\"orders:read\"],\"rol..."
+          }
+        ],
+        "passedParity": true
+      },
+      "candidateProfile": {
+        "detectedClass": "O(n)",
+        "rSquared": 0.9904,
+        "scalingRatioMaxToMin": 2.33,
+        "isBottleneck": false,
+        "points": [
+          {
+            "inputSize": 30,
+            "medianMs": 0.184,
+            "p95Ms": 0.23,
+            "p99Ms": 0.23,
+            "heapDeltaKb": 584
+          },
+          {
+            "inputSize": 120,
+            "medianMs": 0.196,
+            "p95Ms": 0.219,
+            "p99Ms": 0.219,
+            "heapDeltaKb": 585
+          },
+          {
+            "inputSize": 450,
+            "medianMs": 0.253,
+            "p95Ms": 0.277,
+            "p99Ms": 0.277,
+            "heapDeltaKb": 761
+          },
+          {
+            "inputSize": 1100,
+            "medianMs": 0.301,
+            "p95Ms": 0.373,
+            "p99Ms": 0.373,
+            "heapDeltaKb": 996
+          },
+          {
+            "inputSize": 2200,
+            "medianMs": 0.429,
+            "p95Ms": 0.503,
+            "p99Ms": 0.503,
+            "heapDeltaKb": 1429
+          }
+        ],
+        "hotspotSummary": "resolveRolePermissions:candidate · fitted O(n) (R²=0.990, 2.33x growth, peak P99=0.5ms)"
+      },
+      "costImpact": {
+        "baselineP99Ms": 368.25,
+        "candidateP99Ms": 0.5,
+        "speedupFactor": 732.1,
+        "latencyReductionPct": 99.9,
+        "heapReductionPct": 0,
+        "estimatedMonthlyCpuHoursSaved": 950,
+        "estimatedMonthlyUsdSaved": 46.08
+      },
+      "branchName": "nightshift/epoch-1/acl-permissions",
+      "commitSha": "5bb63ce"
+    }
+  }
+}

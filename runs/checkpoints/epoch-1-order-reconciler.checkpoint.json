@@ -1,0 +1,337 @@
+{
+  "workflowRunId": "workflow_run_cbd1619a-eb09-4b5a-980e-a0aa3055b256",
+  "targetId": "order-reconciler",
+  "epoch": 1,
+  "savedAt": "2026-12-30T03:43:06.168Z",
+  "checkpoint": {
+    "id": "workflow_checkpoint_d724e10c-bb30-491a-a5c4-2cbdc88d67df",
+    "phase": "finished",
+    "superstep": 6,
+    "createdAt": "2026-12-30T03:43:06.168Z",
+    "completedNodeIds": [
+      "input",
+      "profile_baseline",
+      "tirion_refactor",
+      "shadow_verify",
+      "sonar_certify",
+      "handover_note",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "profile_baseline",
+      "tirion_refactor",
+      "shadow_verify",
+      "sonar_certify",
+      "handover_note",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-profile-baseline",
+      "profile-baseline-tirion-refactor",
+      "tirion-refactor-shadow-verify",
+      "shadow-verify-sonar-certify",
+      "sonar-certify-handover-note",
+      "handover-note-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "targetId": "order-reconciler",
+        "epoch": 1
+      },
+      "nodes": {
+        "input": {
+          "targetId": "order-reconciler",
+          "epoch": 1
+        },
+        "profile_baseline": {
+          "id": "tool_call_535fd1b8-52a6-475d-a0bc-18aaddade88b",
+          "name": "profile_baseline",
+          "ok": true,
+          "content": {
+            "detectedClass": "O(n)",
+            "isBottleneck": false
+          },
+          "metadata": {
+            "durationMs": 300
+          }
+        },
+        "tirion_refactor": {
+          "id": "tool_call_25c1ae67-0eab-4cc1-b5f6-676e0b1bf3d2",
+          "name": "tirion_refactor",
+          "ok": true,
+          "content": {
+            "sessionId": "tirion-sess-eb49f819-d55",
+            "outcome": "succeeded"
+          },
+          "metadata": {
+            "durationMs": 497
+          }
+        },
+        "shadow_verify": {
+          "id": "tool_call_483994bd-da55-4d06-86af-8c9d817529cc",
+          "name": "shadow_verify",
+          "ok": true,
+          "content": {
+            "passedParity": true,
+            "speedup": 34.45
+          },
+          "metadata": {
+            "durationMs": 144
+          }
+        },
+        "sonar_certify": {
+          "id": "tool_call_df9107e0-bf0c-40c7-b399-fcc767fc28d1",
+          "name": "sonar_certify",
+          "ok": true,
+          "content": {
+            "finalPhase": "S6_CERTIFIED_PR",
+            "branchName": "nightshift/epoch-1/order-reconciler"
+          },
+          "metadata": {
+            "durationMs": 360
+          }
+        },
+        "handover_note": {
+          "id": "run_3f3c6f07-b779-43c8-9756-aabe4c39d6a6",
+          "agentId": "handover-writer",
+          "sessionId": "session_825fa495-3050-4c91-b913-5fb7333a139f",
+          "traceId": "trace_e7aab6a5-d245-47b5-babb-64c1f4265268",
+          "content": "Echo: Target order-reconciler epoch 1 completed with outcome S6_CERTIFIED_PR.",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "final": {
+          "finalPhase": "S6_CERTIFIED_PR",
+          "branchName": "nightshift/epoch-1/order-reconciler"
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-30T03:43:04.759Z",
+          "endedAt": "2026-12-30T03:43:04.765Z",
+          "input": {
+            "targetId": "order-reconciler",
+            "epoch": 1
+          },
+          "output": {
+            "targetId": "order-reconciler",
+            "epoch": 1
+          }
+        },
+        {
+          "nodeId": "profile_baseline",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-30T03:43:04.771Z",
+          "endedAt": "2026-12-30T03:43:05.077Z",
+          "input": {
+            "targetId": "order-reconciler",
+            "epoch": 1
+          },
+          "output": {
+            "id": "tool_call_535fd1b8-52a6-475d-a0bc-18aaddade88b",
+            "name": "profile_baseline",
+            "ok": true,
+            "content": {
+              "detectedClass": "O(n)",
+              "isBottleneck": false
+            },
+            "metadata": {
+              "durationMs": 300
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_535fd1b8-52a6-475d-a0bc-18aaddade88b",
+            "name": "profile_baseline",
+            "ok": true,
+            "content": {
+              "detectedClass": "O(n)",
+              "isBottleneck": false
+            },
+            "metadata": {
+              "durationMs": 300
+            }
+          }
+        },
+        {
+          "nodeId": "tirion_refactor",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-30T03:43:05.079Z",
+          "endedAt": "2026-12-30T03:43:05.578Z",
+          "input": {
+            "id": "tool_call_535fd1b8-52a6-475d-a0bc-18aaddade88b",
+            "name": "profile_baseline",
+            "ok": true,
+            "content": {
+              "detectedClass": "O(n)",
+              "isBottleneck": false
+            },
+            "metadata": {
+              "durationMs": 300
+            }
+          },
+          "output": {
+            "id": "tool_call_25c1ae67-0eab-4cc1-b5f6-676e0b1bf3d2",
+            "name": "tirion_refactor",
+            "ok": true,
+            "content": {
+              "sessionId": "tirion-sess-eb49f819-d55",
+              "outcome": "succeeded"
+            },
+            "metadata": {
+              "durationMs": 497
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_25c1ae67-0eab-4cc1-b5f6-676e0b1bf3d2",
+            "name": "tirion_refactor",
+            "ok": true,
+            "content": {
+              "sessionId": "tirion-sess-eb49f819-d55",
+              "outcome": "succeeded"
+            },
+            "metadata": {
+              "durationMs": 497
+            }
+          }
+        },
+        {
+          "nodeId": "shadow_verify",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-30T03:43:05.579Z",
+          "endedAt": "2026-12-30T03:43:05.725Z",
+          "input": {
+            "id": "tool_call_25c1ae67-0eab-4cc1-b5f6-676e0b1bf3d2",
+            "name": "tirion_refactor",
+            "ok": true,
+            "content": {
+              "sessionId": "tirion-sess-eb49f819-d55",
+              "outcome": "succeeded"
+            },
+            "metadata": {
+              "durationMs": 497
+            }
+          },
+          "output": {
+            "id": "tool_call_483994bd-da55-4d06-86af-8c9d817529cc",
+            "name": "shadow_verify",
+            "ok": true,
+            "content": {
+              "passedParity": true,
+              "speedup": 34.45
+            },
+            "metadata": {
+              "durationMs": 144
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_483994bd-da55-4d06-86af-8c9d817529cc",
+            "name": "shadow_verify",
+            "ok": true,
+            "content": {
+              "passedParity": true,
+              "speedup": 34.45
+            },
+            "metadata": {
+              "durationMs": 144
+            }
+          }
+        },
+        {
+          "nodeId": "sonar_certify",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-30T03:43:05.726Z",
+          "endedAt": "2026-12-30T03:43:06.087Z",
+          "input": {
+            "id": "tool_call_483994bd-da55-4d06-86af-8c9d817529cc",
+            "name": "shadow_verify",
+            "ok": true,
+            "content": {
+              "passedParity": true,
+              "speedup": 34.45
+            },
+            "metadata": {
+              "durationMs": 144
+            }
+          },
+          "output": {
+            "id": "tool_call_df9107e0-bf0c-40c7-b399-fcc767fc28d1",
+            "name": "sonar_certify",
+            "ok": true,
+            "content": {
+              "finalPhase": "S6_CERTIFIED_PR",
+              "branchName": "nightshift/epoch-1/order-reconciler"
+            },
+            "metadata": {
+              "durationMs": 360
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_df9107e0-bf0c-40c7-b399-fcc767fc28d1",
+            "name": "sonar_certify",
+            "ok": true,
+            "content": {
+              "finalPhase": "S6_CERTIFIED_PR",
+              "branchName": "nightshift/epoch-1/order-reconciler"
+            },
+            "metadata": {
+              "durationMs": 360
+            }
+          }
+        },
+        {
+          "nodeId": "handover_note",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-30T03:43:06.090Z",
+          "endedAt": "2026-12-30T03:43:06.163Z",
+          "input": "Target order-reconciler epoch 1 completed with outcome S6_CERTIFIED_PR.",
+          "output": {
+            "id": "run_3f3c6f07-b779-43c8-9756-aabe4c39d6a6",
+            "agentId": "handover-writer",
+            "sessionId": "session_825fa495-3050-4c91-b913-5fb7333a139f",
+            "traceId": "trace_e7aab6a5-d245-47b5-babb-64c1f4265268",
+            "content": "Echo: Target order-reconciler epoch 1 completed with outcome S6_CERTIFIED_PR.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_3f3c6f07-b779-43c8-9756-aabe4c39d6a6",
+          "runtimeTraceId": "trace_e7aab6a5-d245-47b5-babb-64c1f4265268"
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-30T03:43:06.166Z",
+          "endedAt": "2026-12-30T03:43:06.166Z",
+          "input": {
+            "finalPhase": "S6_CERTIFIED_PR",
+            "branchName": "nightshift/epoch-1/order-reconciler"
+          },
+          "output": {
+            "finalPhase": "S6_CERTIFIED_PR",
+            "branchName": "nightshift/epoch-1/order-reconciler"
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "dec368cee497105b6ecef589e582f7d26594a4d7fc4a8666e2d1a6b070696492"
+  }
+}
