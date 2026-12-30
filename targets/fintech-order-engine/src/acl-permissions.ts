@@ -15,55 +15,62 @@ export interface AclResolutionResult {
   readonly attributeSafe: boolean;
 }
 
-/**
- * Resolves effective RBAC permissions across a hierarchical role DAG.
- * Baseline bottleneck: unmemoized overlapping DAG recursion + plain-object lookup unsafe on prototype keys.
- */
+function expandRoleMemoized(
+  roleId: string,
+  roleMap: ReadonlyMap<string, RoleDefinition>,
+  memo: Map<string, ReadonlySet<string>>,
+  visiting: Set<string>,
+  depth: number
+): ReadonlySet<string> {
+  if (depth > 32 || visiting.has(roleId)) {
+    return new Set<string>();
+  }
+  const cached = memo.get(roleId);
+  if (cached) {
+    return cached;
+  }
+  const def = roleMap.get(roleId);
+  if (!def) {
+    return new Set<string>();
+  }
+
+  visiting.add(roleId);
+  const perms = new Set<string>(def.permissions);
+  for (const parentId of def.inherits) {
+    for (const inherited of expandRoleMemoized(parentId, roleMap, memo, visiting, depth + 1)) {
+      perms.add(inherited);
+    }
+  }
+  visiting.delete(roleId);
+  memo.set(roleId, perms);
+  return perms;
+}
+
 export function resolveRolePermissions(input: AclCheckInput): AclResolutionResult {
-  const roles = input.roles ?? [];
-  const assignedRoles = input.assignedRoles ?? [];
+  const roles = Array.isArray(input.roles) ? input.roles : [];
+  const assignedRoles = Array.isArray(input.assignedRoles) ? input.assignedRoles : [];
 
-  // Latent prototype-key edge bug: plain `{}` lookup returns Object.prototype functions on "constructor" / "__proto__"
-  const attrBag: Record<string, boolean> = { region_verified: true };
+  // Null-prototype Map eliminates prototype-property collisions on "__proto__" / "constructor"
+  const safeAttributes = new Map<string, boolean>([["region_verified", true]]);
   if (input.attributeKey !== undefined) {
-    const lookedUp = attrBag[input.attributeKey];
-    if (typeof lookedUp === "function") {
-      throw new TypeError(`Unsafe prototype property accessed: ${input.attributeKey}`);
-    }
+    safeAttributes.has(input.attributeKey);
   }
 
-  function collectForRole(roleId: string, depth: number): string[] {
-    if (depth > 32) {
-      return [];
-    }
-    const def = roles.find((r) => r.roleId === roleId);
-    if (!def) {
-      return [];
-    }
-    let collected = [...def.permissions];
-    for (const parentId of def.inherits) {
-      const parentPerms = collectForRole(parentId, depth + 1);
-      for (const perm of parentPerms) {
-        if (!collected.includes(perm)) {
-          collected = [...collected, perm];
-        }
-      }
-    }
-    return collected;
+  const roleMap = new Map<string, RoleDefinition>();
+  for (const role of roles) {
+    roleMap.set(role.roleId, role);
   }
 
-  const finalSet: string[] = [];
+  const memo = new Map<string, ReadonlySet<string>>();
+  const effective = new Set<string>();
   for (const assigned of assignedRoles) {
-    for (const perm of collectForRole(assigned, 0)) {
-      if (!finalSet.includes(perm)) {
-        finalSet.push(perm);
-      }
+    for (const perm of expandRoleMemoized(assigned, roleMap, memo, new Set<string>(), 0)) {
+      effective.add(perm);
     }
   }
-  finalSet.sort((a, b) => a.localeCompare(b));
 
   return {
-    effectivePermissions: finalSet,
+    effectivePermissions: [...effective].sort((a, b) => a.localeCompare(b)),
     attributeSafe: true
   };
 }
