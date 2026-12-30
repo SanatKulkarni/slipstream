@@ -29,20 +29,32 @@ export interface ReconcileSummary {
   readonly netSettledCents: number;
 }
 
-/**
- * Reconciles order invoices against payment settlements and promotional discount rules.
- * Baseline bottleneck: O(n^2) nested linear `.find()` scans + unsafe `.trim()` on nullable discountCode.
- */
-export function reconcileOrders(input: ReconcileInput): ReconcileSummary {
-  const invoices = input.invoices ?? [];
-  const settlements = input.settlements ?? [];
-  const discounts = input.discounts ?? [];
+function normalizeDiscountCode(code: unknown): string | undefined {
+  if (typeof code !== "string") {
+    return undefined;
+  }
+  const trimmed = code.trim().toUpperCase();
+  if (trimmed.length > 64) {
+    throw new Error("Invalid root discount code");
+  }
+  return trimmed.length > 0 ? trimmed : undefined;
+}
 
-  // Latent edge-case bug: webhook retry payloads sometimes pass `{ discountCode: null }` at root or invoice level.
-  if ("discountCode" in input && input.discountCode !== undefined) {
-    const rootCode = (input.discountCode as string).trim().toUpperCase();
-    if (rootCode.length > 64) {
-      throw new Error("Invalid root discount code");
+export function reconcileOrders(input: ReconcileInput): ReconcileSummary {
+  normalizeDiscountCode(input.discountCode);
+  const invoices = Array.isArray(input.invoices) ? input.invoices : [];
+  const settlements = Array.isArray(input.settlements) ? input.settlements : [];
+  const discounts = Array.isArray(input.discounts) ? input.discounts : [];
+
+  const discountByCode = new Map<string, number>();
+  for (const rule of discounts) {
+    discountByCode.set(rule.code.toUpperCase(), rule.basisPoints);
+  }
+
+  const settlementByOrder = new Map<string, PaymentSettlement>();
+  for (const settlement of settlements) {
+    if (!settlementByOrder.has(settlement.orderId)) {
+      settlementByOrder.set(settlement.orderId, settlement);
     }
   }
 
@@ -51,17 +63,12 @@ export function reconcileOrders(input: ReconcileInput): ReconcileSummary {
   let netSettledCents = 0;
 
   for (const invoice of invoices) {
-    let discountBps = 0;
-    if (invoice.discountCode !== undefined) {
-      const normalized = (invoice.discountCode as string).trim().toUpperCase();
-      const rule = discounts.find((d) => d.code.toUpperCase() === normalized);
-      discountBps = rule ? rule.basisPoints : 0;
-    }
-
+    const code = normalizeDiscountCode(invoice.discountCode);
+    const discountBps = code ? (discountByCode.get(code) ?? 0) : 0;
     const expectedCents =
       invoice.subtotalCents - Math.floor((invoice.subtotalCents * discountBps) / 10_000);
 
-    const settlement = settlements.find((s) => s.orderId === invoice.orderId);
+    const settlement = settlementByOrder.get(invoice.orderId);
     if (!settlement) {
       discrepancyCount += 1;
       continue;
@@ -77,6 +84,7 @@ export function reconcileOrders(input: ReconcileInput): ReconcileSummary {
 
   return { matchedCount, discrepancyCount, netSettledCents };
 }
+
 
 export function buildScaleWorkload(size: number): ReconcileInput {
   const discounts: DiscountRule[] = Array.from({ length: Math.min(200, size) }, (_, idx) => ({
